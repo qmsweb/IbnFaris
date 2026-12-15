@@ -44,7 +44,7 @@ body {
 
   min-height: 100dvh;
   margin: 0;
-  background: var(--if-page-backdrop);
+  background: var(--if-parchment);
   color: var(--if-ink);
   font-family: var(--if-font);
   font-size: 16px;
@@ -99,15 +99,11 @@ html[data-theme="dark"] .ifsp {
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--ifs-warm-mist) 75%, transparent);
 }
 
+/* تمتد الصفحات بكامل ارتفاع الشاشة دائماً (بلا بطاقة عائمة). */
 @media (min-width: 900px) {
-  .ifsp-stage {
-    padding: 20px 16px;
-  }
-
   .ifsp-shell {
-    min-height: calc(100dvh - 40px);
-    border-radius: 24px;
-    overflow: hidden;
+    border-radius: 0;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--ifs-warm-mist) 60%, transparent);
   }
 }
 
@@ -196,4 +192,52 @@ html[data-theme="dark"] .ifsp {
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
+}
+
+
+/* ------------------------------------------------------------
+   صفحات المحتوى: حول ابن فارس، المصادر والترخيص
+   ------------------------------------------------------------ */
+.ifsp-doc {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ifsp-doc h2 {
+  margin: 10px 0 0;
+  color: var(--ifs-ink);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.ifsp-doc h2:first-child {
+  margin-top: 0;
+}
+
+.ifsp-doc p,
+.ifsp-doc li {
+  margin: 0;
+  color: var(--ifs-graphite);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.ifsp-doc ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding-inline-start: 20px;
+}
+
+.ifsp-doc li::marker {
+  color: var(--ifs-sand);
+}
+
+.ifsp-doc a {
+  color: var(--ifs-sand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

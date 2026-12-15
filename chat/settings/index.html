@@ -10,7 +10,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/chat/fonts/thmanyahsans-Regular.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/chat/fonts/thmanyahsans-Bold.woff2" crossorigin />
   <link rel="stylesheet" href="/chat/fonts/fonts.css?v=2" />
-  <link rel="stylesheet" href="/chat/assets/css/ibn-faris-pages.css?v=1" />
+  <link rel="stylesheet" href="/chat/assets/css/ibn-faris-pages.css?v=2" />
   <link rel="stylesheet" href="/chat/assets/css/ibn-faris-settings.css?v=3" />
   <link rel="icon" href="/chat/images/ibnfaris-icon.png" type="image/png" />
   <script>
@@ -87,7 +87,7 @@
           </a>
 
           <div class="ifs-list">
-            <button class="ifs-row" type="button" data-ifs-soon="حول ابن فارس">
+            <a class="ifs-row" href="/chat/about/">
               <span class="ifs-row-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="9"></circle>
@@ -101,9 +101,9 @@
                   <path d="m15 18-6-6 6-6"></path>
                 </svg>
               </span>
-            </button>
+            </a>
 
-            <a class="ifs-row" href="https://rawafid.jassim.one/ibn-faris/sources/" target="_blank" rel="noopener noreferrer" aria-label="التراخيص (يفتح في تبويب جديد)">
+            <a class="ifs-row" href="/chat/licenses/" aria-label="التراخيص">
               <span class="ifs-row-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M6 3h9l4 4v14H6z"></path>
@@ -113,11 +113,9 @@
                 </svg>
               </span>
               <span class="ifs-row-name">التراخيص</span>
-              <span class="ifs-external" aria-hidden="true">
+              <span class="ifs-chevron" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M15 3h6v6"></path>
-                  <path d="M10 14 21 3"></path>
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <path d="m15 18-6-6 6-6"></path>
                 </svg>
               </span>
             </a>
@@ -133,6 +131,6 @@
   <script src="/chat/assets/js/ibn-faris-config.js?v=2" defer></script>
   <script src="/chat/assets/js/vendor/supabase.min.js" defer></script>
   <script src="/chat/assets/js/rawafid-auth.js?v=2" defer></script>
-  <script src="/chat/assets/js/ibn-faris-pages.js?v=1" defer></script>
+  <script src="/chat/assets/js/ibn-faris-pages.js?v=2" defer></script>
 </body>
 </html>
