@@ -841,7 +841,7 @@
 
         if (state.messages.length > 0) {
           if (els.confirm) openConfirm();
-          else if (window.confirm("سيتم حذف المحادثة الحالية. هل تريد المتابعة؟")) {
+          else if (window.confirm("ستبدأ محادثة جديدة، وتبقى الحالية محفوظة في قائمتك. هل تريد المتابعة؟")) {
             newChat();
           }
           return;
