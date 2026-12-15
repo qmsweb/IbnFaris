@@ -628,16 +628,32 @@
     function restoreHistory() {
       var saved = readSavedHistory();
       if (!saved.length) return false;
+      return loadConversation(saved);
+    }
+
+    // استعادة قائمة رسائل محفوظة (من التخزين المحلي أو من Supabase).
+    function loadConversation(saved) {
+      if (!Array.isArray(saved) || !saved.length) return false;
+
+      if (state.controller) state.controller.abort();
+      state.controller = null;
+      state.turn += 1;
+      cancelScheduledRender();
+      setStreaming(false);
 
       state.messages = [];
-      state.turn = 0;
       els.messages.innerHTML = "";
 
       saved.forEach(function (item) {
-        var message = createMessage(item.role, item.content);
-        message.sources = item.sources || [];
-        message.grounding = item.grounding || "";
-        message.toolActions = item.tools || [];
+        if (!item || (item.role !== "user" && item.role !== "assistant")) return;
+
+        var message = createMessage(
+          item.role,
+          typeof item.content === "string" ? item.content : ""
+        );
+        message.sources = Array.isArray(item.sources) ? item.sources : [];
+        message.grounding = typeof item.grounding === "string" ? item.grounding : "";
+        message.toolActions = Array.isArray(item.tools) ? item.tools : [];
         renderSources(message);
 
         if (item.role === "assistant") {
@@ -653,14 +669,38 @@
         }
       });
 
-      if (els.empty) els.empty.hidden = true;
+      if (els.empty) els.empty.hidden = state.messages.length > 0;
 
       state.stick = true;
       window.requestAnimationFrame(function () {
         scrollToBottom(true);
       });
 
-      return true;
+      return state.messages.length > 0;
+    }
+
+    // نسخة قابلة للتسلسل من الرسائل الحالية، للحفظ في Supabase.
+    function serializeMessages() {
+      return state.messages
+        .map(function (message) {
+          var tools = sanitizeSavedTools(
+            Array.isArray(message.toolActions) &&
+              message.toolActions.length > 0
+              ? message.toolActions
+              : parseToolActions(message.content)
+          );
+
+          return {
+            role: message.role,
+            content: cleanAnswer(message.content),
+            sources: savedSources(message.sources),
+            grounding: sourceText(message.grounding, 20),
+            tools: tools,
+          };
+        })
+        .filter(function (message) {
+          return Boolean(message.content) || message.tools.length > 0;
+        });
     }
 
     function flushHistory() {
@@ -1702,6 +1742,12 @@
 
       writeSavedHistory();
 
+      try {
+        document.dispatchEvent(new CustomEvent("ibnfaris:turn-complete"));
+      } catch (error) {
+        // حدث الحفظ السحابي اختياري.
+      }
+
       if (errorText) {
         showAlert(errorText);
         announce(errorText);
@@ -2057,6 +2103,13 @@
       els.main.scrollTop = 0;
       syncJump();
       announce("محادثة جديدة.");
+
+      try {
+        document.dispatchEvent(new CustomEvent("ibnfaris:new-chat"));
+      } catch (error) {
+        // حدث القائمة اختياري.
+      }
+
       return true;
     }
 
@@ -2151,6 +2204,8 @@
       ask: ask,
       reset: newChat,
       refreshQuota: refreshQuota,
+      getMessages: serializeMessages,
+      loadConversation: loadConversation,
       isStreaming: function () {
         return state.streaming;
       },

@@ -1,0 +1,575 @@
+/* ============================================================
+   ابن فارس — قائمة المحادثات والمهارات
+   ============================================================ */
+
+.if-topbar-start {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.if-app:not([data-auth="in"]) .ifm-toggle {
+  display: none;
+}
+
+/* ------------------------------------------------------------
+   درج القائمة (يفتح من جهة اليمين في RTL)
+   ------------------------------------------------------------ */
+.ifm {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  font-family: var(--if-font);
+}
+
+.ifm[hidden] {
+  display: none !important;
+}
+
+.ifm-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--if-scrim, rgba(39, 37, 30, 0.42));
+  animation: ifm-fade 0.2s ease;
+}
+
+.ifm-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(320px, 88%);
+  background: var(--if-parchment);
+  color: var(--if-ink);
+  box-shadow: -8px 0 32px rgba(39, 37, 30, 0.18);
+  animation: ifm-slide 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme="dark"] .ifm-panel {
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes ifm-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ifm-slide {
+  from {
+    transform: translateX(24px);
+    opacity: 0.6;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.ifm-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--if-warm-mist);
+}
+
+.ifm-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ifm-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--if-logo-bg);
+  box-shadow: 0 0 0 1px var(--if-warm-mist);
+}
+
+.ifm-brand-mark img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.ifm-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--if-ink);
+}
+
+.ifm-close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--if-warm-mist);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--if-graphite);
+  cursor: pointer;
+}
+
+.ifm-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ifm-close:hover,
+.ifm-close:focus-visible {
+  color: var(--if-ink);
+  border-color: var(--if-graphite);
+  outline: none;
+}
+
+.ifm-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 12px 16px;
+}
+
+.ifm-new {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--if-sand);
+  border-radius: var(--if-radius-md);
+  background: color-mix(in srgb, var(--if-sand) 10%, transparent);
+  color: var(--if-sand);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ifm-new svg {
+  width: 17px;
+  height: 17px;
+}
+
+.ifm-new:hover,
+.ifm-new:focus-visible {
+  background: color-mix(in srgb, var(--if-sand) 18%, transparent);
+  outline: none;
+}
+
+.ifm-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 4px 8px;
+}
+
+.ifm-label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--if-graphite);
+}
+
+.ifm-count {
+  font-size: 11px;
+  color: var(--if-ash);
+  font-variant-numeric: tabular-nums;
+}
+
+.ifm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ifm-item-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--if-radius-md);
+  background: transparent;
+  color: var(--if-ink);
+  font-family: inherit;
+  font-size: 14px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.ifm-item-btn:hover,
+.ifm-item-btn:focus-visible {
+  background: var(--if-soft-paper);
+  border-color: var(--if-warm-mist);
+  outline: none;
+}
+
+.ifm-item-btn.is-active {
+  background: color-mix(in srgb, var(--if-sand) 12%, transparent);
+  border-color: color-mix(in srgb, var(--if-sand) 45%, transparent);
+  color: var(--if-ink);
+  font-weight: 600;
+}
+
+.ifm-item-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ifm-item-date {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--if-ash);
+  font-weight: 400;
+}
+
+.ifm-empty {
+  margin: 10px 6px 0;
+  font-size: 13px;
+  color: var(--if-ash);
+}
+
+.ifm-skills {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 18px;
+  padding: 11px 12px;
+  border: 1px solid var(--if-warm-mist);
+  border-radius: var(--if-radius-md);
+  background: var(--if-soft-paper);
+  color: var(--if-ink);
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.ifm-skills:hover,
+.ifm-skills:focus-visible {
+  border-color: var(--if-sand);
+  outline: none;
+}
+
+.ifm-skills-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--if-sand) 14%, transparent);
+  color: var(--if-sand);
+}
+
+.ifm-skills-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.ifm-skills-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.ifm-skills-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ifm-skills-sub {
+  font-size: 11.5px;
+  color: var(--if-ash);
+}
+
+.ifm-chevron {
+  margin-inline-start: auto;
+  color: var(--if-ash);
+}
+
+.ifm-chevron svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.ifm-foot {
+  flex-shrink: 0;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--if-warm-mist);
+}
+
+.ifm-settings {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--if-radius-md);
+  background: transparent;
+  color: var(--if-graphite);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+
+.ifm-settings:hover,
+.ifm-settings:focus-visible {
+  background: var(--if-soft-paper);
+  border-color: var(--if-warm-mist);
+  color: var(--if-ink);
+  outline: none;
+}
+
+.ifm-settings-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: inherit;
+}
+
+.ifm-settings-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* ------------------------------------------------------------
+   قسم المهارات (ملء لوحة ابن فارس مثل تبويب الإعدادات)
+   ------------------------------------------------------------ */
+.ifk-view {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--if-parchment);
+  color: var(--if-ink);
+  font-family: var(--if-font);
+  animation: ifk-in 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ifk-view[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  .if-sheet--page .ifk-view {
+    top: 0;
+  }
+}
+
+@keyframes ifk-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ifk-topbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px clamp(14px, 4vw, 22px) 12px;
+  border-bottom: 1px solid var(--if-warm-mist);
+}
+
+.ifk-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ifk-back,
+.ifk-close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--if-warm-mist);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--if-graphite);
+  cursor: pointer;
+}
+
+.ifk-back svg,
+.ifk-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ifk-back:hover,
+.ifk-close:hover,
+.ifk-back:focus-visible,
+.ifk-close:focus-visible {
+  color: var(--if-ink);
+  border-color: var(--if-graphite);
+  outline: none;
+}
+
+.ifk-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--if-sand) 14%, transparent);
+  color: var(--if-sand);
+}
+
+.ifk-brand-mark svg {
+  width: 17px;
+  height: 17px;
+}
+
+.ifk-brand-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.ifk-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px clamp(14px, 4vw, 22px) 24px;
+}
+
+.ifk-lead {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  color: var(--if-graphite);
+}
+
+.ifk-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.ifk-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--if-warm-mist);
+  border-radius: var(--if-radius-md);
+  background: var(--if-soft-paper);
+}
+
+.ifk-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ifk-card-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--if-sand) 14%, transparent);
+  color: var(--if-sand);
+}
+
+.ifk-card-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ifk-card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--if-ink);
+}
+
+.ifk-card-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--if-graphite);
+}
+
+.ifk-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ifk-tag {
+  padding: 2px 8px;
+  border-radius: var(--if-radius-full);
+  background: color-mix(in srgb, var(--if-sand) 10%, transparent);
+  color: var(--if-sand);
+  font-size: 11px;
+}
+
+.ifk-use {
+  margin-top: auto;
+  padding: 9px 12px;
+  border: 1px solid var(--if-sand);
+  border-radius: var(--if-radius-md);
+  background: color-mix(in srgb, var(--if-sand) 10%, transparent);
+  color: var(--if-sand);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ifk-use:hover,
+.ifk-use:focus-visible {
+  background: color-mix(in srgb, var(--if-sand) 18%, transparent);
+  outline: none;
+}
+
+.ifk-status {
+  margin: 12px 0 0;
+  min-height: 1em;
+  font-size: 12.5px;
+  color: var(--if-ash);
+}

@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="assets/css/design-system.css" />
   <link rel="stylesheet" href="assets/css/ibn-faris.css" />
   <link rel="stylesheet" href="assets/css/ibn-faris-settings.css" />
+  <link rel="stylesheet" href="assets/css/ibn-faris-menu.css" />
   <link rel="icon" href="images/ibnfaris-icon.png" type="image/png" />
 
   <script type="application/ld+json">
@@ -61,13 +62,22 @@
   <h1 class="if-sr-only" id="if-title">ابن فارس</h1>
 
   <header class="if-topbar">
-    <div class="if-brand" aria-label="ابن فارس">
-      <span class="if-brand-mark" aria-hidden="true">
-        <img src="images/ibnfaris-icon.png" alt="" width="28" height="28" />
-      </span>
-      <span class="if-brand-text">
-        <span class="if-brand-name">ابن فارس</span>
-      </span>
+    <div class="if-topbar-start">
+      <button class="if-circle ifm-toggle" id="if-menu" type="button" aria-label="القائمة والمحادثات" title="القائمة" aria-controls="ifm" aria-expanded="false">
+        <svg class="if-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 6h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 18h16"></path>
+        </svg>
+      </button>
+      <div class="if-brand" aria-label="ابن فارس">
+        <span class="if-brand-mark" aria-hidden="true">
+          <img src="images/ibnfaris-icon.png" alt="" width="28" height="28" />
+        </span>
+        <span class="if-brand-text">
+          <span class="if-brand-name">ابن فارس</span>
+        </span>
+      </div>
     </div>
 
     <div class="if-topbar-actions">
@@ -83,13 +93,6 @@
         <svg class="if-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 5v14"></path>
           <path d="M5 12h14"></path>
-        </svg>
-      </button>
-
-      <button class="if-circle if-settings" type="button" data-ifs-open aria-controls="ifs-view" aria-expanded="false" aria-label="الإعدادات" title="الإعدادات">
-        <svg class="if-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
       </button>
     </div>
@@ -208,11 +211,112 @@
       <p class="if-disclaimer">
         <strong>ابن فارس</strong> قد يخطئ؛ تحقّق من المصادر.
         <span class="if-disclaimer-sub">
-          تُحفظ المحادثة في هذا التبويب فقط حتى إغلاقه.
+          تُحفظ محادثاتك في حسابك تلقائيًا (بحد أقصى 20 محادثة).
         </span>
       </p>
     </div>
   </div>
+
+  <div class="ifm" id="ifm" hidden>
+    <div class="ifm-scrim" data-ifm-close></div>
+    <aside class="ifm-panel" role="dialog" aria-modal="true" aria-labelledby="ifm-title">
+      <header class="ifm-head">
+        <div class="ifm-brand">
+          <span class="ifm-brand-mark" aria-hidden="true">
+            <img src="images/ibnfaris-icon.png" alt="" width="26" height="26" loading="lazy" decoding="async">
+          </span>
+          <h2 class="ifm-title" id="ifm-title">المحادثات</h2>
+        </div>
+        <button class="ifm-close" type="button" data-ifm-close aria-label="إغلاق القائمة" title="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </header>
+
+      <div class="ifm-body">
+        <button class="ifm-new" id="ifm-new" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"></path>
+            <path d="M5 12h14"></path>
+          </svg>
+          <span>محادثة جديدة</span>
+        </button>
+
+        <button class="ifm-skills" id="ifm-skills" type="button">
+          <span class="ifm-skills-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>
+              <path d="M20 3v4"></path>
+              <path d="M22 5h-4"></path>
+            </svg>
+          </span>
+          <span class="ifm-skills-text">
+            <span class="ifm-skills-name">المهارات</span>
+            <span class="ifm-skills-sub">مهارات لغوية جاهزة للاستخدام</span>
+          </span>
+          <span class="ifm-chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+          </span>
+        </button>
+
+        <div class="ifm-label-row">
+          <p class="ifm-label">المحادثات</p>
+          <span class="ifm-count" id="ifm-count">0 / 20</span>
+        </div>
+        <ul class="ifm-list" id="ifm-list" aria-live="polite"></ul>
+        <p class="ifm-empty" id="ifm-empty">لا توجد محادثات محفوظة بعد.</p>
+
+
+      </div>
+
+      <footer class="ifm-foot">
+        <button class="ifm-settings" type="button" data-ifs-open aria-controls="ifs-view" aria-expanded="false">
+          <span class="ifm-settings-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </span>
+          <span>الإعدادات</span>
+        </button>
+      </footer>
+    </aside>
+  </div>
+
+  <section class="ifk-view" id="ifk-view" hidden aria-hidden="true" aria-labelledby="ifk-title">
+    <header class="ifk-topbar">
+      <div class="ifk-brand">
+        <button class="ifk-back" type="button" data-ifk-close aria-label="العودة إلى المحادثة" title="العودة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
+        <span class="ifk-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>
+            <path d="M20 3v4"></path>
+            <path d="M22 5h-4"></path>
+          </svg>
+        </span>
+        <h2 class="ifk-brand-name" id="ifk-title">المهارات</h2>
+      </div>
+      <button class="ifk-close" type="button" data-ifk-close aria-label="إغلاق المهارات" title="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </header>
+    <div class="ifk-body">
+      <p class="ifk-lead">اختر مهارة لتبدأ بها محادثة جديدة، أو اكتب سؤالك مباشرة.</p>
+      <div class="ifk-list" id="ifk-list"></div>
+      <p class="ifk-status" id="ifk-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
 
   <section class="ifs-view" id="ifs-view" hidden aria-hidden="true" aria-labelledby="ifs-title">
   <header class="ifs-topbar">
@@ -514,5 +618,6 @@
   ></script>
   <script src="assets/js/ibn-faris.js"></script>
   <script src="assets/js/ibn-faris-settings.js"></script>
+  <script src="assets/js/ibn-faris-menu.js"></script>
 </body>
 </html>
