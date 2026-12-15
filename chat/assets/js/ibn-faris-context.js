@@ -135,7 +135,7 @@
   function registerServiceWorker() {
     if (!("serviceWorker" in navigator)) return;
 
-    navigator.serviceWorker.register("sw.js").catch(function () {
+    navigator.serviceWorker.register("/chat/sw.js", { scope: "/chat/" }).catch(function () {
       // التسجيل تحسيني فقط؛ لا نعطّل المحادثة إذا فشل.
     });
   }

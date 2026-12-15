@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>الاشتراك — ابن فارس</title>
+  <meta name="description" content="باقات الاشتراك والأسعار في ابن فارس." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ibnfaris.com/chat/settings/subscription/" />
+  <link rel="preload" as="font" type="font/woff2" href="/chat/fonts/thmanyahsans-Regular.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/chat/fonts/thmanyahsans-Bold.woff2" crossorigin />
+  <link rel="stylesheet" href="/chat/fonts/fonts.css?v=2" />
+  <link rel="stylesheet" href="/chat/assets/css/ibn-faris-pages.css?v=1" />
+  <link rel="stylesheet" href="/chat/assets/css/ibn-faris-settings.css?v=3" />
+  <link rel="icon" href="/chat/images/ibnfaris-icon.png" type="image/png" />
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('rawafed-theme');
+      document.documentElement.setAttribute(
+        'data-theme',
+        ['light', 'dark'].indexOf(savedTheme) !== -1 ? savedTheme : 'light'
+      );
+    })();
+  </script>
+</head>
+<body class="ifsp ifs-sub" data-page="subscription">
+  <div class="ifsp-stage">
+    <div class="ifsp-shell">
+      <header class="ifs-topbar">
+        <div class="ifs-brand">
+          <a class="ifs-back" href="/chat/settings/" aria-label="العودة" title="العودة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </a>
+          <span class="ifs-brand-mark" aria-hidden="true">
+            <img src="/chat/images/ibnfaris-icon.png" alt="" width="26" height="26" />
+          </span>
+          <h1 class="ifs-brand-name">الاشتراك</h1>
+        </div>
+      </header>
+      <div class="ifs-body ifsub-body">
+        <div class="ifsub-intro">
+          <h2 class="ifsub-title">الباقات والأسعار</h2>
+        </div>
+        <div class="ifsub-grid">
+          <article class="ifsub-card" aria-labelledby="ifsub-free">
+            <header class="ifsub-card-head">
+              <h2 class="ifsub-card-name" id="ifsub-free">المجانية</h2>
+              <span class="ifsub-card-tag">محدودة</span>
+            </header>
+            <p class="ifsub-price">
+              <span class="ifsub-amount">0</span>
+              <span class="ifsub-cur">ر.ع</span>
+            </p>
+            <ul class="ifsub-features">
+              <li>5 رسائل يوميًا فقط</li>
+              <li>المستويان الأول والثاني (سريع، متوسط)</li>
+            </ul>
+          </article>
+
+          <article class="ifsub-card ifsub-card--paid" aria-labelledby="ifsub-start">
+            <header class="ifsub-card-head">
+              <h2 class="ifsub-card-name" id="ifsub-start">انطلق</h2>
+              <span class="ifsub-card-tag">1000 عملة شهريًا</span>
+            </header>
+            <p class="ifsub-price">
+              <span class="ifsub-amount">2</span>
+              <span class="ifsub-cur">ر.ع</span>
+              <span class="ifsub-per">شهريًا</span>
+            </p>
+            <ul class="ifsub-features">
+              <li>السريع: عملة لكل رسالة</li>
+              <li>المتوسط: 3 عملات لكل رسالة</li>
+              <li>العميق: 10 عملات لكل رسالة</li>
+              <li>سقف يومي: 100 عملة</li>
+            </ul>
+          </article>
+
+          <article class="ifsub-card ifsub-card--paid" aria-labelledby="ifsub-pro">
+            <header class="ifsub-card-head">
+              <h2 class="ifsub-card-name" id="ifsub-pro">المتقدمة</h2>
+              <span class="ifsub-card-tag">2500 عملة شهريًا</span>
+            </header>
+            <p class="ifsub-price">
+              <span class="ifsub-amount">3.5</span>
+              <span class="ifsub-cur">ر.ع</span>
+              <span class="ifsub-per">شهريًا</span>
+            </p>
+            <ul class="ifsub-features">
+              <li>السريع: عملة لكل رسالة</li>
+              <li>المتوسط: 3 عملات لكل رسالة</li>
+              <li>العميق: 10 عملات لكل رسالة</li>
+              <li>سقف يومي: 400 عملة</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="ifv-help ifsub-help">
+          <span class="ifv-help-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 11v5"></path>
+              <path d="M12 8h.01"></path>
+            </svg>
+          </span>
+          <p><strong>يتجدد السقف اليومي</strong> يوميًا في منتصف الليل بتوقيت مسقط.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/chat/assets/js/ibn-faris-context.js?v=5" defer></script>
+  <script src="/chat/assets/js/ibn-faris-config.js?v=2" defer></script>
+  <script src="/chat/assets/js/vendor/supabase.min.js" defer></script>
+  <script src="/chat/assets/js/rawafid-auth.js?v=2" defer></script>
+  <script src="/chat/assets/js/ibn-faris-pages.js?v=1" defer></script>
+</body>
+</html>

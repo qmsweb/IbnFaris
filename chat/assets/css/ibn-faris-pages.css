@@ -1,0 +1,199 @@
+/* ============================================================
+   ابن فارس — صفحات مستقلة (الإعدادات، القسائم، الاشتراك، الحساب، المهارات)
+   هوية Parchment / Ink / Sand، بهيكل صفحة عادية بدل الطبقات فوق المحادثة.
+   ============================================================ */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.ifsp {
+  --if-parchment: #faf8f5;
+  --if-soft-paper: #fdfbfa;
+  --if-white: #ffffff;
+  --if-logo-bg: #ffffff;
+  --if-warm-mist: #d1d1cd;
+  --if-ash: #92918b;
+  --if-graphite: #72706b;
+  --if-ink: #27251e;
+  --if-sand: #8a6e4b;
+  --if-on-sand: #ffffff;
+  --if-danger: #a8452f;
+  --if-radius-md: 12px;
+  --if-radius-full: 9999px;
+  --if-font: "Thmanyah Sans", "IBM Plex Sans Arabic", system-ui,
+    -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --if-page-backdrop: #f1efea;
+
+  --ifs-parchment: var(--if-parchment);
+  --ifs-soft-paper: var(--if-soft-paper);
+  --ifs-ink: var(--if-ink);
+  --ifs-graphite: var(--if-graphite);
+  --ifs-ash: var(--if-ash);
+  --ifs-sand: var(--if-sand);
+  --ifs-on-sand: var(--if-on-sand);
+  --ifs-logo-bg: var(--if-logo-bg);
+  --ifs-warm-mist: var(--if-warm-mist);
+  --ifs-danger: var(--if-danger);
+  --ifs-radius-sm: 8px;
+  --ifs-radius-md: 14px;
+  --ifs-radius-lg: 20px;
+  --ifs-font: var(--if-font);
+
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--if-page-backdrop);
+  color: var(--if-ink);
+  font-family: var(--if-font);
+  font-size: 16px;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html[data-theme="dark"] .ifsp {
+  --if-parchment: #191815;
+  --if-soft-paper: #23211d;
+  --if-white: #23211d;
+  --if-logo-bg: #ffffff;
+  --if-warm-mist: #3a3731;
+  --if-ash: #8a867c;
+  --if-graphite: #b5b0a4;
+  --if-ink: #f3f0e8;
+  --if-sand: #d2b48c;
+  --if-on-sand: #131210;
+  --if-danger: #e28b73;
+  --if-page-backdrop: #131210;
+}
+
+.ifsp *,
+.ifsp *::before,
+.ifsp *::after {
+  box-sizing: border-box;
+}
+
+.ifsp [hidden] {
+  display: none !important;
+}
+
+.ifsp-stage {
+  min-height: 100dvh;
+  background: var(--if-page-backdrop);
+}
+
+.ifsp-shell {
+  display: flex;
+  flex-direction: column;
+  width: min(820px, 100%);
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--ifs-parchment);
+  color: var(--ifs-ink);
+  font-family: var(--ifs-font);
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: start;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ifs-warm-mist) 75%, transparent);
+}
+
+@media (min-width: 900px) {
+  .ifsp-stage {
+    padding: 20px 16px;
+  }
+
+  .ifsp-shell {
+    min-height: calc(100dvh - 40px);
+    border-radius: 24px;
+    overflow: hidden;
+  }
+}
+
+.ifsp-shell .ifs-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.ifsp-shell .ifs-body {
+  flex: 1;
+}
+
+.ifsp a.ifs-back,
+.ifsp a.ifs-tile,
+.ifsp a.ifs-row,
+.ifsp a.ifk-use {
+  text-decoration: none;
+}
+
+.ifsp a.ifs-back {
+  display: grid;
+  place-items: center;
+}
+
+.ifsp a.ifs-tile {
+  color: var(--ifs-ink);
+}
+
+.ifsp a.ifk-use {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* بطاقات الإشعارات (تسجيل الدخول المطلوب، قريبًا) */
+.ifsp-note {
+  margin: 0;
+  padding: 12px 13px;
+  border: 1px dashed color-mix(in srgb, var(--ifs-sand) 36%, var(--ifs-warm-mist));
+  border-radius: var(--ifs-radius-md);
+  background: color-mix(in srgb, var(--ifs-sand) 5%, transparent);
+  color: var(--ifs-graphite);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+.ifsp-note a {
+  color: var(--ifs-sand);
+  font-weight: 600;
+}
+
+.ifsp-gate {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--ifs-warm-mist);
+  border-radius: var(--ifs-radius-md);
+  background: var(--ifs-soft-paper);
+  text-align: center;
+}
+
+.ifsp-gate-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.ifsp-gate-text {
+  margin: 0;
+  color: var(--ifs-graphite);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.ifsp-gate-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--ifs-radius-md);
+  background: var(--ifs-sand);
+  color: var(--ifs-on-sand);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}

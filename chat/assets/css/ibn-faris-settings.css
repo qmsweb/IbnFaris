@@ -11,7 +11,8 @@
 /* ------------------------------------------------------------
    1. رموز هوية التبويب (فاتح + داكن)
    ------------------------------------------------------------ */
-.ifs-view {
+.ifs-view,
+.ifsp {
   --ifs-parchment: #faf8f5;
   --ifs-soft-paper: #fdfbfa;
   --ifs-ink: #27251e;
@@ -29,7 +30,8 @@
     system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
 }
 
-html[data-theme="dark"] .ifs-view {
+html[data-theme="dark"] .ifs-view,
+html[data-theme="dark"] .ifsp {
   --ifs-parchment: #191815;
   --ifs-soft-paper: #23211d;
   --ifs-ink: #f3f0e8;

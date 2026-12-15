@@ -2056,6 +2056,25 @@
 
       restoreDraft();
       restoreHistory();
+
+      // تمرير نص جاهز من صفحة المهارات عبر الرابط (مثال مهارة).
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var prompt = params.get("prompt");
+        if (prompt) {
+          els.input.value = prompt.slice(0, 4000);
+          params.delete("prompt");
+          var query = params.toString();
+          window.history.replaceState(
+            null,
+            "",
+            window.location.pathname + (query ? "?" + query : "") + window.location.hash
+          );
+        }
+      } catch (error) {
+        // تجاهل أي رابط غير صالح.
+      }
+
       autoGrow();
       setStreaming(false);
       updateSendState();

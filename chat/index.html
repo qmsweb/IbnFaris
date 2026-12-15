@@ -247,7 +247,7 @@
           <span>محادثة جديدة</span>
         </button>
 
-        <button class="ifm-skills" id="ifm-skills" type="button">
+        <a class="ifm-skills" id="ifm-skills" href="/chat/skills/">
           <span class="ifm-skills-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>
@@ -264,7 +264,7 @@
               <path d="m15 18-6-6 6-6"></path>
             </svg>
           </span>
-        </button>
+        </a>
 
         <div class="ifm-label-row">
           <p class="ifm-label">المحادثات</p>
@@ -277,7 +277,7 @@
       </div>
 
       <footer class="ifm-foot">
-        <button class="ifm-settings" type="button" data-ifs-open aria-controls="ifs-view" aria-expanded="false">
+        <a class="ifm-settings" href="/chat/settings/">
           <span class="ifm-settings-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="3"></circle>
@@ -285,410 +285,11 @@
             </svg>
           </span>
           <span>الإعدادات</span>
-        </button>
+        </a>
       </footer>
     </aside>
   </div>
 
-  <section class="ifk-view" id="ifk-view" hidden aria-hidden="true" aria-labelledby="ifk-title">
-    <header class="ifk-topbar">
-      <div class="ifk-brand">
-        <button class="ifk-back" type="button" data-ifk-close aria-label="العودة إلى المحادثة" title="العودة">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m9 18 6-6-6-6"></path>
-          </svg>
-        </button>
-        <span class="ifk-brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>
-            <path d="M20 3v4"></path>
-            <path d="M22 5h-4"></path>
-          </svg>
-        </span>
-        <h2 class="ifk-brand-name" id="ifk-title">المهارات</h2>
-      </div>
-      <button class="ifk-close" type="button" data-ifk-close aria-label="إغلاق المهارات" title="إغلاق">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 6 6 18"></path>
-          <path d="m6 6 12 12"></path>
-        </svg>
-      </button>
-    </header>
-    <div class="ifk-body">
-      <p class="ifk-lead">اختر مهارة لتبدأ بها محادثة جديدة، أو اكتب سؤالك مباشرة.</p>
-      <div class="ifk-list" id="ifk-list"></div>
-      <p class="ifk-status" id="ifk-status" role="status" aria-live="polite"></p>
-    </div>
-  </section>
-
-  <section class="ifs-view" id="ifs-view" hidden aria-hidden="true" aria-labelledby="ifs-title">
-  <header class="ifs-topbar">
-    <div class="ifs-brand">
-      <span class="ifs-brand-mark" aria-hidden="true">
-        <img src="images/ibnfaris-icon.png" alt="" width="26" height="26" loading="lazy" decoding="async">
-      </span>
-      <h2 class="ifs-brand-name" id="ifs-title">الإعدادات</h2>
-    </div>
-    <button class="ifs-close" type="button" data-ifs-close aria-label="العودة إلى المحادثة" title="العودة إلى المحادثة">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M18 6 6 18"></path>
-        <path d="m6 6 12 12"></path>
-      </svg>
-    </button>
-  </header>
-
-  <div class="ifs-body">
-    <div class="ifs-group">
-      <p class="ifs-group-label">عام</p>
-
-      <div class="ifs-grid">
-        <button class="ifs-tile" type="button" data-ifs-account aria-controls="ifs-account" aria-expanded="false">
-          <span class="ifs-tile-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="8" r="4"></circle>
-              <path d="M4 20a8 8 0 0 1 16 0"></path>
-            </svg>
-          </span>
-          <span class="ifs-tile-name">إعدادات الحساب</span>
-          <span class="ifs-tile-badge" id="ifs-subscriber-badge" hidden>مشترك</span>
-        </button>
-
-        <button class="ifs-tile" type="button" data-ifs-voucher aria-controls="ifs-voucher" aria-expanded="false">
-          <span class="ifs-tile-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
-              <path d="M9 9h.01"></path>
-              <path d="m15 9-6 6"></path>
-              <path d="M15 15h.01"></path>
-            </svg>
-          </span>
-          <span class="ifs-tile-name">القسائم</span>
-        </button>
-      </div>
-
-      <button class="ifs-tile ifs-tile--wide ifs-tile--sub" type="button" data-ifs-subscription aria-controls="ifs-subscription" aria-expanded="false">
-        <span class="ifs-tile-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 18h18"></path>
-            <path d="M4 18V9l4 3 4-7 4 7 4-3v9"></path>
-          </svg>
-        </span>
-        <span class="ifs-tile-text">
-          <span class="ifs-tile-name">الاشتراك</span>
-          <span class="ifs-tile-sub">ثلاث باقات تناسب استخدامك</span>
-        </span>
-        <span class="ifs-chevron" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m15 18-6-6 6-6"></path>
-          </svg>
-        </span>
-      </button>
-
-      <div class="ifs-list">
-        <button class="ifs-row" type="button" data-ifs-soon="حول ابن فارس">
-          <span class="ifs-row-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path d="M12 11v5"></path>
-              <path d="M12 8h.01"></path>
-            </svg>
-          </span>
-          <span class="ifs-row-name">حول ابن فارس</span>
-          <span class="ifs-chevron" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m15 18-6-6 6-6"></path>
-            </svg>
-          </span>
-        </button>
-
-        <a class="ifs-row" href="https://rawafid.jassim.one/ibn-faris/sources/" target="_blank" rel="noopener noreferrer" aria-label="التراخيص (يفتح في تبويب جديد)">
-          <span class="ifs-row-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 3h9l4 4v14H6z"></path>
-              <path d="M15 3v4h4"></path>
-              <path d="M9 12h6"></path>
-              <path d="M9 16h6"></path>
-            </svg>
-          </span>
-          <span class="ifs-row-name">التراخيص</span>
-          <span class="ifs-external" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M15 3h6v6"></path>
-              <path d="M10 14 21 3"></path>
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-            </svg>
-          </span>
-        </a>
-      </div>
-    </div>
-
-    <p class="ifs-note" id="ifs-note" role="status" aria-live="polite"></p>
-  </div>
-</section><section class="ifs-view ifs-voucher" id="ifs-voucher" hidden aria-hidden="true" aria-labelledby="ifv-title">
-  <header class="ifs-topbar">
-    <div class="ifs-brand">
-      <button class="ifs-back" type="button" data-ifv-close aria-label="العودة إلى الإعدادات" title="العودة إلى الإعدادات">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m9 18 6-6-6-6"></path>
-        </svg>
-      </button>
-      <h2 class="ifs-brand-name" id="ifv-title">القسائم</h2>
-    </div>
-    <button class="ifs-close" type="button" data-ifv-close aria-label="إغلاق القسائم" title="إغلاق">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M18 6 6 18"></path>
-        <path d="m6 6 12 12"></path>
-      </svg>
-    </button>
-  </header>
-
-  <div class="ifs-body ifv-body">
-    <div class="ifv-hero">
-      <span class="ifv-ticket" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
-          <path d="M13 5v2"></path>
-          <path d="M13 11v2"></path>
-          <path d="M13 17v2"></path>
-        </svg>
-      </span>
-      <h3 class="ifv-title">أدخل رمز القسيمة</h3>
-      <p class="ifv-lead">اكتب الخانات الست الموجودة على بطاقة القسيمة لتفعيلها في حسابك.</p>
-    </div>
-
-    <form class="ifv-form" id="ifv-form" novalidate>
-      <div class="ifv-field">
-        <span class="ifv-label" id="ifv-label">رمز القسيمة</span>
-        <div class="ifv-inputs" id="ifv-inputs" dir="ltr" role="group" aria-labelledby="ifv-label">
-          <input class="ifv-input" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1" data-ifv-digit data-ifv-index="0" aria-label="الخانة الأولى من ٦">
-          <input class="ifv-input" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1" data-ifv-digit data-ifv-index="1" aria-label="الخانة الثانية من ٦">
-          <input class="ifv-input" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1" data-ifv-digit data-ifv-index="2" aria-label="الخانة الثالثة من ٦">
-          <input class="ifv-input" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1" data-ifv-digit data-ifv-index="3" aria-label="الخانة الرابعة من ٦">
-          <input class="ifv-input" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1" data-ifv-digit data-ifv-index="4" aria-label="الخانة الخامسة من ٦">
-          <input class="ifv-input" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1" data-ifv-digit data-ifv-index="5" aria-label="الخانة السادسة من ٦">
-        </div>
-      </div>
-
-      <p class="ifv-status" id="ifv-status" role="status" aria-live="polite"></p>
-
-      <button class="ifv-submit" id="ifv-submit" type="submit" disabled>
-        <span class="ifv-spinner" aria-hidden="true"></span>
-        <span class="ifv-submit-label">تأكيد الرمز</span>
-      </button>
-    </form>
-
-    <div class="ifv-success" id="ifv-success" hidden>
-      <span class="ifv-success-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m5 12 5 5L20 7"></path>
-        </svg>
-      </span>
-      <h3 class="ifv-title">تم تفعيل القسيمة</h3>
-      <p class="ifv-lead">تم رفع سقفك اليومي</p>
-      <button class="ifv-again" type="button" data-ifv-again>استبدال قسيمة أخرى</button>
-    </div>
-
-    <div class="ifv-help">
-      <span class="ifv-help-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9"></circle>
-          <path d="M12 11v5"></path>
-          <path d="M12 8h.01"></path>
-        </svg>
-      </span>
-      <p><strong>أين أجد الرمز؟</strong> يصل الرمز مع بطاقة القسيمة أو رسالة التفعيل. كل قسيمة تُستخدم مرة واحدة فقط.</p>
-    </div>
-  </div>
-</section>
-<section class="ifs-view ifs-sub" id="ifs-subscription" hidden aria-hidden="true" aria-labelledby="ifsub-title">
-  <header class="ifs-topbar">
-    <div class="ifs-brand">
-      <button class="ifs-back" type="button" data-ifs-sub-close aria-label="العودة إلى الإعدادات" title="العودة إلى الإعدادات">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m9 18 6-6-6-6"></path>
-        </svg>
-      </button>
-      <h2 class="ifs-brand-name" id="ifsub-title">الاشتراك</h2>
-    </div>
-    <button class="ifs-close" type="button" data-ifs-sub-close aria-label="إغلاق الاشتراك" title="إغلاق">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M18 6 6 18"></path>
-        <path d="m6 6 12 12"></path>
-      </svg>
-    </button>
-  </header>
-
-  <div class="ifs-body ifsub-body">
-    <div class="ifsub-intro">
-      <h3 class="ifsub-title">الباقات والأسعار</h3>
-    </div>
-
-    <div class="ifsub-grid">
-      <article class="ifsub-card" aria-labelledby="ifsub-free">
-        <header class="ifsub-card-head">
-          <h4 class="ifsub-card-name" id="ifsub-free">المجانية</h4>
-          <span class="ifsub-card-tag">محدودة</span>
-        </header>
-        <p class="ifsub-price">
-          <span class="ifsub-amount">0</span>
-          <span class="ifsub-cur">ر.ع</span>
-        </p>
-        <ul class="ifsub-features">
-          <li>5 رسائل يوميًا فقط</li>
-          <li>المستويان الأول والثاني (سريع، متوسط)</li>
-        </ul>
-      </article>
-
-      <article class="ifsub-card ifsub-card--paid" aria-labelledby="ifsub-start">
-        <header class="ifsub-card-head">
-          <h4 class="ifsub-card-name" id="ifsub-start">انطلق</h4>
-          <span class="ifsub-card-tag">1000 عملة شهريًا</span>
-        </header>
-        <p class="ifsub-price">
-          <span class="ifsub-amount">2</span>
-          <span class="ifsub-cur">ر.ع</span>
-          <span class="ifsub-per">شهريًا</span>
-        </p>
-        <ul class="ifsub-features">
-          <li>السريع: عملة لكل رسالة</li>
-          <li>المتوسط: 3 عملات لكل رسالة</li>
-          <li>العميق: 10 عملات لكل رسالة</li>
-          <li>سقف يومي: 100 عملة</li>
-        </ul>
-      </article>
-
-      <article class="ifsub-card ifsub-card--paid" aria-labelledby="ifsub-pro">
-        <header class="ifsub-card-head">
-          <h4 class="ifsub-card-name" id="ifsub-pro">المتقدمة</h4>
-          <span class="ifsub-card-tag">2500 عملة شهريًا</span>
-        </header>
-        <p class="ifsub-price">
-          <span class="ifsub-amount">3.5</span>
-          <span class="ifsub-cur">ر.ع</span>
-          <span class="ifsub-per">شهريًا</span>
-        </p>
-        <ul class="ifsub-features">
-          <li>السريع: عملة لكل رسالة</li>
-          <li>المتوسط: 3 عملات لكل رسالة</li>
-          <li>العميق: 10 عملات لكل رسالة</li>
-          <li>سقف يومي: 400 عملة</li>
-        </ul>
-      </article>
-    </div>
-
-    <div class="ifv-help ifsub-help">
-      <span class="ifv-help-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9"></circle>
-          <path d="M12 11v5"></path>
-          <path d="M12 8h.01"></path>
-        </svg>
-      </span>
-      <p><strong>يتجدد السقف اليومي</strong> يوميًا في منتصف الليل بتوقيت مسقط.</p>
-    </div>
-  </div>
-</section>
-<section class="ifs-view ifs-account" id="ifs-account" hidden aria-hidden="true" aria-labelledby="ifu-title">
-  <header class="ifs-topbar">
-    <div class="ifs-brand">
-      <button class="ifs-back" type="button" data-ifu-close aria-label="العودة إلى الإعدادات" title="العودة إلى الإعدادات">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m9 18 6-6-6-6"></path>
-        </svg>
-      </button>
-      <h2 class="ifs-brand-name" id="ifu-title">إعدادات الحساب</h2>
-    </div>
-    <button class="ifs-close" type="button" data-ifu-close aria-label="إغلاق إعدادات الحساب" title="إغلاق">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M18 6 6 18"></path>
-        <path d="m6 6 12 12"></path>
-      </svg>
-    </button>
-  </header>
-
-  <div class="ifs-body ifu-body">
-    <div class="ifu-hero">
-      <span class="ifu-avatar" id="ifu-avatar" aria-hidden="true">
-        <img class="ifu-avatar-photo" id="ifu-photo" alt="" width="88" height="88" hidden />
-        <span class="ifu-avatar-glyph" id="ifu-avatar-glyph">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="8" r="4"></circle>
-            <path d="M4 20a8 8 0 0 1 16 0"></path>
-          </svg>
-        </span>
-        <span class="ifu-avatar-initial" id="ifu-initial" hidden></span>
-        <span class="ifu-avatar-badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20h9"></path>
-            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
-          </svg>
-        </span>
-      </span>
-      <h3 class="ifu-title">كيف نناديك؟</h3>
-      <p class="ifu-lead">اكتب اسمك كما تحب أن يظهر في ابن فارس.</p>
-      <p class="ifu-email" id="ifu-email" dir="ltr"></p>
-      <p class="ifu-badge" id="ifu-subscriber" hidden>مشترك</p>
-    </div>
-
-    <form class="ifu-form" id="ifu-form" novalidate>
-      <div class="ifu-field">
-        <label class="ifu-label" for="ifu-name">الاسم</label>
-        <div class="ifu-input-wrap">
-          <input
-            class="ifu-input"
-            id="ifu-name"
-            name="name"
-            type="text"
-            inputmode="text"
-            autocomplete="name"
-            autocapitalize="off"
-            spellcheck="false"
-            placeholder="مثال: عبد الله 🌿"
-            aria-describedby="ifu-hint ifu-status"
-          >
-          <span class="ifu-count" id="ifu-count" dir="ltr" aria-hidden="true">0 / 40</span>
-        </div>
-        <p class="ifu-hint" id="ifu-hint">
-          <span class="ifu-hint-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path d="M12 11v5"></path>
-              <path d="M12 8h.01"></path>
-            </svg>
-          </span>
-          <span>تُكتب الحروف العربية فقط، مع إمكانية استخدام التشكيل العربي والإيموجي.</span>
-        </p>
-      </div>
-
-      <p class="ifu-status" id="ifu-status" role="status" aria-live="polite"></p>
-
-      <button class="ifu-submit" id="ifu-submit" type="submit" disabled>
-        <span class="ifu-spinner" aria-hidden="true"></span>
-        <span class="ifu-submit-label">حفظ الاسم</span>
-      </button>
-    </form>
-
-    <button class="ifu-signout" id="ifu-signout" type="button" hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-        <path d="m16 17 5-5-5-5"></path>
-        <path d="M21 12H9"></path>
-      </svg>
-      <span>تسجيل الخروج من حساب Google</span>
-    </button>
-
-    <div class="ifv-help">
-      <span class="ifv-help-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9"></circle>
-          <path d="M12 11v5"></path>
-          <path d="M12 8h.01"></path>
-        </svg>
-      </span>
-      <p><strong>ملاحظة:</strong> يُحفظ الاسم على هذا الجهاز فقط، ويمكنك تغييره في أي وقت.</p>
-    </div>
-  </div>
-</section>
 
 </div>
 
@@ -718,7 +319,7 @@
 
   <script src="assets/js/vendor/marked.min.js" defer></script>
   <script src="assets/js/vendor/purify.min.js" defer></script>
-  <script src="assets/js/ibn-faris-context.js?v=4" defer></script>
+  <script src="assets/js/ibn-faris-context.js?v=5" defer></script>
   <script src="assets/js/ibn-faris-config.js?v=2" defer></script>
   <script src="assets/js/vendor/supabase.min.js" defer></script>
   <script src="assets/js/rawafid-auth.js?v=2" defer></script>
@@ -727,8 +328,7 @@
     data-base="./"
     defer
   ></script>
-  <script src="assets/js/ibn-faris.js?v=4" defer></script>
-  <script src="assets/js/ibn-faris-settings.js?v=4" defer></script>
-  <script src="assets/js/ibn-faris-menu.js?v=4" defer></script>
+  <script src="assets/js/ibn-faris.js?v=5" defer></script>
+  <script src="assets/js/ibn-faris-menu.js?v=5" defer></script>
 </body>
 </html>

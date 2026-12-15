@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>الإعدادات — ابن فارس</title>
+  <meta name="description" content="إعدادات حسابك واشتراكك وقسائمك في ابن فارس." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://ibnfaris.com/chat/settings/" />
+  <link rel="preload" as="font" type="font/woff2" href="/chat/fonts/thmanyahsans-Regular.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/chat/fonts/thmanyahsans-Bold.woff2" crossorigin />
+  <link rel="stylesheet" href="/chat/fonts/fonts.css?v=2" />
+  <link rel="stylesheet" href="/chat/assets/css/ibn-faris-pages.css?v=1" />
+  <link rel="stylesheet" href="/chat/assets/css/ibn-faris-settings.css?v=3" />
+  <link rel="icon" href="/chat/images/ibnfaris-icon.png" type="image/png" />
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('rawafed-theme');
+      document.documentElement.setAttribute(
+        'data-theme',
+        ['light', 'dark'].indexOf(savedTheme) !== -1 ? savedTheme : 'light'
+      );
+    })();
+  </script>
+</head>
+<body class="ifsp" data-page="settings">
+  <div class="ifsp-stage">
+    <div class="ifsp-shell">
+      <header class="ifs-topbar">
+        <div class="ifs-brand">
+          <a class="ifs-back" href="/chat/" aria-label="العودة" title="العودة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </a>
+          <span class="ifs-brand-mark" aria-hidden="true">
+            <img src="/chat/images/ibnfaris-icon.png" alt="" width="26" height="26" />
+          </span>
+          <h1 class="ifs-brand-name">الإعدادات</h1>
+        </div>
+      </header>
+      <div class="ifs-body">
+        <div class="ifs-group">
+          <p class="ifs-group-label">عام</p>
+
+          <div class="ifs-grid">
+            <a class="ifs-tile" href="/chat/settings/account/" aria-label="إعدادات الحساب">
+              <span class="ifs-tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M4 20a8 8 0 0 1 16 0"></path>
+                </svg>
+              </span>
+              <span class="ifs-tile-name">إعدادات الحساب</span>
+              <span class="ifs-tile-badge" id="ifs-subscriber-badge" hidden>مشترك</span>
+            </a>
+
+            <a class="ifs-tile" href="/chat/settings/voucher/" aria-label="القسائم">
+              <span class="ifs-tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+                  <path d="M9 9h.01"></path>
+                  <path d="m15 9-6 6"></path>
+                  <path d="M15 15h.01"></path>
+                </svg>
+              </span>
+              <span class="ifs-tile-name">القسائم</span>
+            </a>
+          </div>
+
+          <a class="ifs-tile ifs-tile--wide ifs-tile--sub" href="/chat/settings/subscription/" aria-label="الاشتراك">
+            <span class="ifs-tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18h18"></path>
+                <path d="M4 18V9l4 3 4-7 4 7 4-3v9"></path>
+              </svg>
+            </span>
+            <span class="ifs-tile-text">
+              <span class="ifs-tile-name">الاشتراك</span>
+              <span class="ifs-tile-sub">ثلاث باقات تناسب استخدامك</span>
+            </span>
+            <span class="ifs-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+            </span>
+          </a>
+
+          <div class="ifs-list">
+            <button class="ifs-row" type="button" data-ifs-soon="حول ابن فارس">
+              <span class="ifs-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 11v5"></path>
+                  <path d="M12 8h.01"></path>
+                </svg>
+              </span>
+              <span class="ifs-row-name">حول ابن فارس</span>
+              <span class="ifs-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m15 18-6-6 6-6"></path>
+                </svg>
+              </span>
+            </button>
+
+            <a class="ifs-row" href="https://rawafid.jassim.one/ibn-faris/sources/" target="_blank" rel="noopener noreferrer" aria-label="التراخيص (يفتح في تبويب جديد)">
+              <span class="ifs-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 3h9l4 4v14H6z"></path>
+                  <path d="M15 3v4h4"></path>
+                  <path d="M9 12h6"></path>
+                  <path d="M9 16h6"></path>
+                </svg>
+              </span>
+              <span class="ifs-row-name">التراخيص</span>
+              <span class="ifs-external" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 3h6v6"></path>
+                  <path d="M10 14 21 3"></path>
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <p class="ifs-note" id="ifs-note" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/chat/assets/js/ibn-faris-context.js?v=5" defer></script>
+  <script src="/chat/assets/js/ibn-faris-config.js?v=2" defer></script>
+  <script src="/chat/assets/js/vendor/supabase.min.js" defer></script>
+  <script src="/chat/assets/js/rawafid-auth.js?v=2" defer></script>
+  <script src="/chat/assets/js/ibn-faris-pages.js?v=1" defer></script>
+</body>
+</html>

@@ -19,3 +19,15 @@
 - يجب أن يكون الأصل `https://ibnfaris.com` مضافًا في:
   - `ALLOWED_ORIGINS` داخل دالة `ibn-faris-chat`.
   - قائمة Redirect URLs في إعدادات Supabase Auth.
+
+## الصفحات المستقلة
+
+- `/chat/` — المحادثة (القائمة الجانبية).
+- `/chat/settings/` — الإعدادات.
+- `/chat/settings/account/` — إعدادات الحساب.
+- `/chat/settings/voucher/` — القسائم.
+- `/chat/settings/subscription/` — الاشتراك والباقات.
+- `/chat/skills/` — المهارات.
+
+كل صفحة ملف HTML مستقل ولها عنوان URL خاص بها، وتشترك في التنسيقات
+(`ibn-faris-pages.css` و`ibn-faris-settings.css`) والسكربت `ibn-faris-pages.js`.

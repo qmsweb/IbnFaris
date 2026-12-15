@@ -19,18 +19,6 @@
   var TITLE_LENGTH = 48;
   var ACTIVE_KEY = "ibnfaris-active-conversation";
 
-  var BUILTIN_SKILLS = [
-    {
-      id: "builtin-irab-sentence",
-      title: "إعراب الجملة",
-      description:
-        "أعرب جملة كلمة كلمة وفق قالب ثابت: الموقع الإعرابي، والعلامة، والسبب، ثم القاعدة ومصدرها.",
-      tags: ["إعراب", "نحو", "توثيق"],
-      placeholder: "اكتب الجملة التي تريد إعرابها...",
-      example: "جاء الطالبُ المجتهدُ إلى المدرسةِ",
-    },
-  ];
-
   function ready(fn) {
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", fn);
@@ -51,11 +39,6 @@
     var elEmpty = document.getElementById("ifm-empty");
     var elCount = document.getElementById("ifm-count");
     var elNew = document.getElementById("ifm-new");
-    var elSkillsBtn = document.getElementById("ifm-skills");
-    var elSkillsView = document.getElementById("ifk-view");
-    var elSkillsList = document.getElementById("ifk-list");
-    var elSkillsStatus = document.getElementById("ifk-status");
-    var elInput = document.getElementById("if-input");
 
     if (!elToggle || !elDrawer || !elList) return;
 
@@ -429,132 +412,6 @@
       document.body.classList.remove("ifm-open");
     }
 
-    function closeSkills() {
-      if (!elSkillsView) return;
-      elSkillsView.hidden = true;
-      elSkillsView.setAttribute("aria-hidden", "true");
-    }
-
-    // ----------------------------------------------------------
-    // قسم المهارات
-    // ----------------------------------------------------------
-    function fetchUserSkills() {
-      if (!state.userId) return Promise.resolve([]);
-      return request(
-        "/user_skills?select=id,title,description,icon,tags,placeholder,example" +
-          "&user_id=eq." +
-          encodeURIComponent(state.userId) +
-          "&order=updated_at.desc&limit=30"
-      )
-        .then(function (rows) {
-          return Array.isArray(rows) ? rows : [];
-        })
-        .catch(function () {
-          return [];
-        });
-    }
-
-    function renderSkills(custom) {
-      if (!elSkillsList) return;
-      elSkillsList.innerHTML = "";
-
-      var all = BUILTIN_SKILLS.concat(
-        (custom || []).map(function (skill) {
-          return {
-            id: skill.id,
-            title: skill.title || "مهارة",
-            description: skill.description || "",
-            tags: Array.isArray(skill.tags) ? skill.tags : [],
-            placeholder: skill.placeholder || "",
-            example: skill.example || "",
-          };
-        })
-      );
-
-      all.forEach(function (skill) {
-        var card = document.createElement("article");
-        card.className = "ifk-card";
-
-        var head = document.createElement("div");
-        head.className = "ifk-card-head";
-
-        var icon = document.createElement("span");
-        icon.className = "ifk-card-icon";
-        icon.setAttribute("aria-hidden", "true");
-        icon.innerHTML =
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path></svg>';
-
-        var title = document.createElement("h3");
-        title.className = "ifk-card-title";
-        title.textContent = skill.title;
-
-        head.appendChild(icon);
-        head.appendChild(title);
-        card.appendChild(head);
-
-        if (skill.description) {
-          var desc = document.createElement("p");
-          desc.className = "ifk-card-desc";
-          desc.textContent = skill.description;
-          card.appendChild(desc);
-        }
-
-        if (skill.tags && skill.tags.length) {
-          var tags = document.createElement("div");
-          tags.className = "ifk-tags";
-          skill.tags.slice(0, 4).forEach(function (tag) {
-            var chip = document.createElement("span");
-            chip.className = "ifk-tag";
-            chip.textContent = String(tag);
-            tags.appendChild(chip);
-          });
-          card.appendChild(tags);
-        }
-
-        var use = document.createElement("button");
-        use.type = "button";
-        use.className = "ifk-use";
-        use.textContent = "ابدأ بهذه المهارة";
-        use.addEventListener("click", function () {
-          useSkill(skill);
-        });
-        card.appendChild(use);
-
-        elSkillsList.appendChild(card);
-      });
-    }
-
-    function useSkill(skill) {
-      closeSkills();
-      chat.reset();
-      var value = skill.example || "";
-      if (elInput && value) {
-        elInput.value = value;
-        elInput.dispatchEvent(new Event("input", { bubbles: true }));
-      }
-      chat.focus();
-    }
-
-    function openSkills() {
-      if (!elSkillsView) return;
-      closeDrawer();
-      elSkillsView.hidden = false;
-      elSkillsView.setAttribute("aria-hidden", "false");
-      if (elSkillsStatus) elSkillsStatus.textContent = "جارٍ تحميل المهارات…";
-      fetchUserSkills().then(function (rows) {
-        renderSkills(rows);
-        if (elSkillsStatus) elSkillsStatus.textContent = "";
-      });
-      var back = elSkillsView.querySelector("[data-ifk-close]");
-      if (back) {
-        try {
-          back.focus({ preventScroll: true });
-        } catch (error) {
-          back.focus();
-        }
-      }
-    }
-
     // ----------------------------------------------------------
     // أحداث الواجهة
     // ----------------------------------------------------------
@@ -577,19 +434,6 @@
       });
     }
 
-    if (elSkillsBtn) {
-      elSkillsBtn.addEventListener("click", openSkills);
-    }
-
-    if (elSkillsView) {
-      Array.prototype.forEach.call(
-        elSkillsView.querySelectorAll("[data-ifk-close]"),
-        function (node) {
-          node.addEventListener("click", closeSkills);
-        }
-      );
-    }
-
     // زر الإعدادات في أسفل القائمة: يفتح تبويب الإعدادات ويغلق القائمة.
     var settingsBtn = elDrawer.querySelector("[data-ifs-open]");
     if (settingsBtn) {
@@ -602,7 +446,6 @@
         closeDrawer();
         return;
       }
-      if (elSkillsView && !elSkillsView.hidden) closeSkills();
     });
 
     document.addEventListener("ibnfaris:turn-complete", scheduleSave);
