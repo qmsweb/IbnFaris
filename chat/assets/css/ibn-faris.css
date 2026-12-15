@@ -1960,10 +1960,23 @@ html[data-theme="dark"] .if-overlay {
     box-shadow: none;
   }
 
+}
+
+/* محاذاة موحّدة لعمود الصفحة على الآيباد والشاشات الكبيرة:
+   الشريط العلوي والرسائل وشريط الإدخال بعرض واحد (760px). */
+@media (min-width: 768px) {
   .if-sheet--page .if-topbar {
     width: 100%;
-    max-width: 820px;
-    margin-inline: auto;
+    max-width: none;
+    padding-inline: max(clamp(14px, 4vw, 22px), calc((100% - 760px) / 2));
+  }
+
+  .if-sheet--page .if-thread {
+    padding-inline: 0;
+  }
+
+  .if-sheet--page .if-composer-shell {
+    padding-inline: max(clamp(14px, 4vw, 24px), calc((100% - 760px) / 2));
   }
 }
 
