@@ -1,0 +1,2397 @@
+/* ============================================================
+   ابن فارس — واجهة المحادثة في روافد
+   هوية ابن فارس الأصلية: Parchment / Ink / Sand
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. رموز الهوية (نسخة فاتحة + نسخة داكنة)
+   تُطبَّق على صفحة ابن فارس وعلى لوحة المحادثة العائمة.
+   ------------------------------------------------------------ */
+.if-page,
+.if-sheet,
+.if-overlay {
+  --if-parchment: #faf8f5;
+  --if-soft-paper: #fdfbfa;
+  --if-white: #ffffff;
+  --if-logo-bg: #ffffff;
+  --if-warm-mist: #d1d1cd;
+  --if-ash: #92918b;
+  --if-graphite: #72706b;
+  --if-ink: #27251e;
+  --if-ink-strong: #000000;
+  --if-sand: #8a6e4b;
+  --if-on-sand: #ffffff;
+  --if-on-accent: #ffffff;
+  --if-danger: #a8452f;
+  --if-danger-soft: #fdf1ee;
+
+  --if-radius-sm: 6px;
+  --if-radius-md: 12px;
+  --if-radius-lg: 16px;
+  --if-radius-full: 9999px;
+  --if-sheet-radius: 26px;
+
+  --if-shadow-subtle: rgba(0, 0, 0, 0.08) 0 1px 2px 0;
+  --if-shadow-fab: 0 10px 28px rgba(39, 37, 30, 0.22);
+  --if-shadow-sheet: 0 -8px 48px rgba(39, 37, 30, 0.18);
+  --if-scrim: rgba(39, 37, 30, 0.42);
+  --if-page-backdrop: #f1efea;
+
+  --if-font: var(--font-body), "Thmanyah Sans", "IBM Plex Sans Arabic",
+    system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+}
+
+html[data-theme="dark"] .if-page,
+html[data-theme="dark"] .if-sheet,
+html[data-theme="dark"] .if-overlay {
+  --if-parchment: #191815;
+  --if-soft-paper: #23211d;
+  --if-white: #23211d;
+  --if-logo-bg: #ffffff;
+  --if-warm-mist: #3a3731;
+  --if-ash: #8a867c;
+  --if-graphite: #b5b0a4;
+  --if-ink: #f3f0e8;
+  --if-ink-strong: #ffffff;
+  --if-sand: #d2b48c;
+  --if-on-sand: #131210;
+  --if-on-accent: #131210;
+  --if-danger: #e28b73;
+  --if-danger-soft: #2a1f1b;
+
+  --if-shadow-subtle: rgba(0, 0, 0, 0.35) 0 1px 2px 0;
+  --if-shadow-fab: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --if-shadow-sheet: 0 -8px 48px rgba(0, 0, 0, 0.5);
+  --if-scrim: rgba(0, 0, 0, 0.62);
+  --if-page-backdrop: #131210;
+}
+
+/* ------------------------------------------------------------
+   2. الصفحة والهيكل
+   ------------------------------------------------------------ */
+.if-app,
+.if-app *,
+.if-app *::before,
+.if-app *::after {
+  box-sizing: border-box;
+}
+
+.if-app [hidden],
+.if-overlay [hidden] {
+  display: none !important;
+}
+
+.if-page {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  height: 100dvh;
+  height: var(--if-vv-h, 100dvh);
+  overflow: hidden;
+  background: var(--if-page-backdrop);
+  color: var(--if-ink);
+  font-family: var(--if-font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.if-page-stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100vh;
+  height: 100dvh;
+  height: var(--if-vv-h, 100dvh);
+}
+
+/* اللوحة: تُستخدم في صفحة ابن فارس وفي النافذة العائمة */
+.if-sheet {
+  display: flex;
+  flex-direction: column;
+  width: min(820px, 100%);
+  max-height: 100vh;
+  max-height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--if-parchment);
+  border-radius: var(--if-sheet-radius) var(--if-sheet-radius) 0 0;
+  box-shadow: var(--if-shadow-sheet),
+    0 0 0 1px color-mix(in srgb, var(--if-warm-mist) 75%, transparent);
+  color: var(--if-ink);
+  font-family: var(--if-font);
+}
+
+/* صفحة ابن فارس المستقلة: ملء الشاشة على الجوال واللوحي،
+   وتصبح بطاقة عائمة من 900px فما فوق. */
+.if-sheet--page {
+  height: 100vh;
+  height: 100dvh;
+  height: var(--if-vv-h, 100dvh);
+  border-radius: 0;
+}
+
+.if-app {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--if-parchment);
+  color: var(--if-ink);
+  font-family: var(--if-font);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.if-sheet-handle {
+  width: 46px;
+  height: 4px;
+  margin: 9px auto 0;
+  border-radius: var(--if-radius-full);
+  background: var(--if-warm-mist);
+  flex-shrink: 0;
+}
+
+/* المقبض خاص باللوحة العائمة القابلة للسحب؛ صفحة ابن فارس ليست ورقة. */
+.if-sheet--page .if-sheet-handle {
+  display: none;
+}
+
+.if-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.if-skip {
+  position: absolute;
+  top: -100px;
+  inset-inline-start: 16px;
+  z-index: 200;
+  padding: 8px 12px;
+  border-radius: var(--if-radius-sm);
+  background: var(--if-ink);
+  color: var(--if-parchment);
+  font-size: 14px;
+}
+
+.if-skip:focus {
+  top: 12px;
+}
+
+.if-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------
+   3. النافذة العائمة (لوحة سفلية فوق أي صفحة)
+   ------------------------------------------------------------ */
+.if-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  background: var(--if-scrim);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.26s ease, visibility 0s linear 0.26s;
+}
+
+.if-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.26s ease, visibility 0s linear 0s;
+}
+
+.if-overlay .if-sheet {
+  max-height: min(88dvh, 880px);
+  transform: translate3d(0, 100%, 0);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.3s ease;
+  will-change: transform;
+}
+
+.if-overlay.is-open .if-sheet {
+  transform: translate3d(0, 0, 0);
+}
+
+/* السحب لأعلى من المقبض: يتمدد حتى أعلى الشاشة */
+.if-overlay.is-dragging .if-sheet,
+.if-overlay.is-expanded .if-sheet {
+  max-height: none;
+}
+
+.if-overlay.is-dragging .if-sheet {
+  transition: none;
+  will-change: transform, height;
+}
+
+.if-overlay.is-expanded .if-sheet {
+  border-radius: 0;
+}
+
+.if-overlay .if-sheet-handle {
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.if-overlay .if-sheet-handle:focus-visible {
+  outline: 2px solid var(--if-sand);
+  outline-offset: 4px;
+}
+
+/* توسيع مساحة اللمس حول المقبض دون تغيير شكله */
+.if-overlay .if-sheet-handle::before {
+  content: "";
+  position: absolute;
+  inset: -9px -60px -7px;
+}
+
+.if-overlay.is-dragging .if-sheet-handle {
+  cursor: grabbing;
+}
+
+.if-locked {
+  overflow: hidden !important;
+}
+
+/* ------------------------------------------------------------
+   4. الشريط العلوي
+   ------------------------------------------------------------ */
+.if-topbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px clamp(14px, 4vw, 22px) 12px;
+  border-bottom: 1px solid var(--if-warm-mist);
+  background: var(--if-parchment);
+}
+
+.if-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.if-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--if-logo-bg);
+  box-shadow: 0 0 0 1px var(--if-warm-mist);
+}
+
+.if-brand-mark img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.if-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.if-brand-name {
+  color: var(--if-ink);
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.if-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.if-circle {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--if-warm-mist);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--if-graphite);
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.if-circle:hover,
+.if-circle:focus-visible {
+  border-color: var(--if-graphite);
+  background: var(--if-soft-paper);
+  color: var(--if-ink);
+  outline: none;
+}
+
+.if-circle:focus-visible {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--if-sand) 35%, transparent);
+}
+
+.if-circle svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* زر المحادثة الجديدة محايد في حالته الساكنة حتى لا ينافس زر الإغلاق،
+   ويتلوّن بالرملي عند المرور أو التركيز فقط. */
+.if-circle--accent {
+  border-color: var(--if-warm-mist);
+  color: var(--if-graphite);
+}
+
+.if-circle--accent:hover,
+.if-circle--accent:focus-visible {
+  border-color: var(--if-sand);
+  color: var(--if-sand);
+  background: color-mix(in srgb, var(--if-sand) 10%, transparent);
+}
+
+.if-circle.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.if-circle.is-disabled:hover,
+.if-circle.is-disabled:focus-visible {
+  border-color: var(--if-warm-mist);
+  background: transparent;
+  color: var(--if-graphite);
+  box-shadow: none;
+}
+
+/* أيقونة نشاط تظهر على شعار شريط ابن فارس السفلي حين تُطوى
+   المحادثة والرد ما زال قيد التفكير أو البث. */
+.if-fab-activity {
+  position: absolute;
+  top: -4px;
+  inset-inline-end: -4px;
+  display: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--if-bar-surface, #ffffff);
+  border-radius: 50%;
+  background: var(--if-bar-accent, #8a6e4b);
+  color: var(--if-bar-accent-fg, #ffffff);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+
+.if-bar-mark.is-activity .if-fab-activity {
+  display: grid;
+  animation: if-fab-activity-pulse 1.4s ease-in-out infinite;
+}
+
+.if-fab-activity svg {
+  width: 11px;
+  height: 11px;
+}
+
+@keyframes if-fab-activity-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.12);
+    opacity: 0.86;
+  }
+}
+
+.if-quota-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  color: var(--if-sand);
+}
+
+.if-quota-count {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--if-graphite);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.if-quota-ring svg {
+  width: 42px;
+  height: 42px;
+  transform: rotate(-90deg);
+}
+
+.if-quota-track,
+.if-quota-value {
+  fill: none;
+  stroke-width: 3;
+}
+
+.if-quota-track {
+  stroke: var(--if-warm-mist);
+}
+
+.if-quota-value {
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.35s ease;
+}
+
+.if-quota-ring.is-loading .if-quota-value {
+  opacity: 0;
+}
+
+.if-quota-ring.is-unavailable {
+  color: var(--if-graphite);
+}
+
+.if-quota-ring.is-unavailable .if-quota-value {
+  opacity: 0;
+}
+
+.if-quota-ring.is-empty {
+  color: var(--if-danger);
+}
+
+/* عند نفاد الحصة يبقى المسار الخلفي خافتًا، ولا يظهر كقرص ممتلئ. */
+.if-quota-ring.is-empty .if-quota-track {
+  stroke: var(--if-danger);
+  opacity: 0.28;
+}
+
+.if-quota-ring.is-empty .if-quota-value {
+  opacity: 0;
+}
+
+/* ------------------------------------------------------------
+   4.1 بوابة تسجيل الدخول بحساب Google
+   ابن فارس لا يعمل إلا بعد التحقق من جلسة المستخدم، وتبقى البوابة
+   بديلاً عن المحادثة ومربّع الكتابة حتى تكتمل الجلسة.
+   ------------------------------------------------------------ */
+.if-app[data-auth="in"] .if-auth {
+  display: none;
+}
+
+.if-app:not([data-auth="in"]) .if-main,
+.if-app:not([data-auth="in"]) .if-composer-shell {
+  display: none;
+}
+
+.if-app:not([data-auth="in"]) .if-topbar-actions {
+  visibility: hidden;
+}
+
+.if-auth {
+  --if-google-blue: #4285f4;
+  --if-google-green: #34a853;
+  --if-google-yellow: #fbbc05;
+  --if-google-red: #ea4335;
+
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: clamp(24px, 6vh, 56px) clamp(18px, 5vw, 32px);
+  overflow-y: auto;
+  background: var(--if-parchment);
+}
+
+.if-auth-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(420px, 100%);
+  padding: clamp(24px, 4vw, 36px);
+  border: 1px solid var(--if-warm-mist);
+  border-radius: var(--if-radius-lg);
+  background: var(--if-soft-paper);
+  box-shadow: var(--if-shadow-subtle);
+  text-align: center;
+}
+
+.if-auth-mark {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--if-logo-bg);
+  box-shadow: 0 0 0 1px var(--if-warm-mist);
+}
+
+.if-auth-mark img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.if-auth-title {
+  margin: 0;
+  color: var(--if-ink);
+  font-size: clamp(20px, 4.4vw, 25px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.if-auth-lead {
+  margin: 10px 0 22px;
+  color: var(--if-graphite);
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+.if-auth-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 18px;
+  border: 1px solid var(--if-warm-mist);
+  border-radius: var(--if-radius-full);
+  background: var(--if-white);
+  color: var(--if-ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    transform 0.18s ease, opacity 0.18s ease;
+}
+
+.if-auth-google:hover:not(:disabled) {
+  border-color: var(--if-sand);
+  background: color-mix(in srgb, var(--if-sand) 7%, var(--if-white));
+}
+
+.if-auth-google:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.if-auth-google:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--if-sand) 34%, transparent);
+}
+
+.if-auth-google:disabled {
+  opacity: 0.62;
+  cursor: progress;
+}
+
+.if-auth-google-icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.if-auth-google-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.if-auth-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 20px;
+  margin: 14px 0 0;
+  color: var(--if-graphite);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.if-auth-typing {
+  padding: 0;
+}
+
+.if-auth-status:not(.is-loading) .if-auth-typing,
+.if-auth-status:not(.is-loading) .if-auth-status-hint {
+  display: none;
+}
+
+.if-auth-status.is-error {
+  color: var(--if-danger);
+}
+
+@media (max-width: 480px) {
+  .if-auth {
+    padding: 20px 16px 28px;
+  }
+
+  .if-auth-card {
+    padding: 22px 18px;
+  }
+}
+
+/* ------------------------------------------------------------
+   5. منطقة المحادثة
+   ------------------------------------------------------------ */
+.if-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.if-thread {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 22px clamp(16px, 4vw, 28px) 18px;
+}
+
+.if-messages {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ------------------------------------------------------------
+   6. الحالة الفارغة والاقتراحات
+   ------------------------------------------------------------ */
+.if-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  justify-content: safe center;
+  min-height: 300px;
+  padding: 20px 0 26px;
+  text-align: center;
+}
+
+.if-empty-mark {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 14px;
+  border: 1px solid var(--if-warm-mist);
+  border-radius: 50%;
+  background: var(--if-logo-bg);
+}
+
+.if-empty-mark img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.if-empty-title {
+  margin: 0 0 8px;
+  color: var(--if-ink);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.if-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 620px;
+  margin-top: 10px;
+}
+
+.if-suggestion {
+  padding: 8px 12px;
+  border: 1px solid var(--if-warm-mist);
+  border-radius: var(--if-radius-full);
+  background: var(--if-soft-paper);
+  color: var(--if-graphite);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.if-suggestion:hover,
+.if-suggestion:focus-visible {
+  border-color: var(--if-sand);
+  color: var(--if-ink);
+  outline: none;
+}
+
+.if-suggestion:focus-visible {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--if-sand) 30%, transparent);
+}
+
+@media (max-width: 560px) {
+  .if-suggestions {
+    gap: 6px;
+  }
+
+  .if-suggestion {
+    min-height: 40px;
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+}
+
+/* ------------------------------------------------------------
+   7. الرسائل: السؤال عنوان، والإجابة نصّ
+   ------------------------------------------------------------ */
+.if-msg {
+  display: block;
+  padding-bottom: 28px;
+}
+
+.if-msg:last-child {
+  padding-bottom: 10px;
+}
+
+.if-avatar {
+  display: none;
+}
+
+.if-msg-body {
+  min-width: 0;
+  color: var(--if-ink);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+.if-msg-user .if-msg-body {
+  color: var(--if-ink);
+  font-size: clamp(21px, 5.4vw, 26px);
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.if-answer-label {
+  margin: 0 0 8px;
+  color: var(--if-graphite);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.if-msg-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+/* مصادر الإجابة: مطوية افتراضيًا حتى لا تزاحم النص. */
+.if-sources-host {
+  margin-top: 10px;
+}
+
+.if-sources {
+  overflow: hidden;
+  border: 1px solid var(--if-warm-mist);
+  border-radius: var(--if-radius-md);
+  background: var(--if-soft-paper);
+}
+
+.if-sources summary {
+  padding: 9px 12px;
+  color: var(--if-graphite);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.if-sources summary:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--if-sand) 40%, transparent);
+  outline-offset: -2px;
+}
+
+.if-sources ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0 12px 11px;
+  list-style: none;
+}
+
+.if-sources li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.if-source-kind {
+  padding: 1px 7px;
+  border-radius: var(--if-radius-full);
+  background: color-mix(in srgb, var(--if-sand) 14%, transparent);
+  color: var(--if-graphite);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.if-source-title {
+  color: var(--if-ink);
+  font-weight: 500;
+}
+
+.if-source-detail {
+  color: var(--if-graphite);
+}
+
+.if-sources a {
+  color: var(--if-sand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.if-source-note {
+  margin: 8px 0 0;
+  color: var(--if-graphite);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.if-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--if-radius-full);
+  background: transparent;
+  color: var(--if-graphite);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.if-copy:hover,
+.if-copy:focus-visible {
+  background: var(--if-soft-paper);
+  color: var(--if-ink);
+  outline: none;
+}
+
+.if-copy.is-copied {
+  color: var(--if-ink);
+}
+
+/* بطاقة أداة روافد الجاهزة داخل الرد */
+.if-tool-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.if-tool-card {
+  overflow: hidden;
+  border: 1px solid var(--if-warm-mist);
+  border-radius: var(--if-radius-md);
+  background: var(--if-soft-paper);
+}
+
+.if-tool-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--if-warm-mist) 60%, transparent);
+}
+
+.if-tool-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: var(--if-radius-sm);
+  background: color-mix(in srgb, var(--if-sand) 14%, transparent);
+  color: var(--if-sand);
+}
+
+.if-tool-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.if-tool-heads {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.if-tool-label {
+  color: var(--if-graphite);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.if-tool-title {
+  color: var(--if-ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.if-tool-body {
+  padding: 11px 14px 2px;
+}
+
+.if-tool-meta,
+.if-tool-note,
+.if-tool-result {
+  margin: 0 0 7px;
+  color: var(--if-graphite);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.if-tool-meta {
+  overflow-wrap: anywhere;
+}
+
+.if-tool-result {
+  color: var(--if-ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.if-tool-note {
+  color: var(--if-graphite);
+  font-size: 12px;
+}
+
+.if-tool-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px 14px;
+}
+
+.if-tool-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--if-radius-full);
+  background: var(--if-sand);
+  color: var(--if-on-sand);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.if-tool-button:hover {
+  opacity: 0.9;
+}
+
+.if-tool-button:active {
+  transform: scale(0.98);
+}
+
+.if-tool-button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--if-sand) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.if-tool-button:disabled {
+  opacity: 0.62;
+  cursor: default;
+  transform: none;
+}
+
+@media (max-width: 560px) {
+  .if-tool-body {
+    padding: 10px 12px 1px;
+  }
+
+  .if-tool-head,
+  .if-tool-actions {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .if-tool-button {
+    width: 100%;
+  }
+}
+
+/* ------------------------------------------------------------
+   8. تنسيق Markdown
+   ------------------------------------------------------------ */
+.if-md {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+  color: var(--if-ink);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.85;
+  text-align: start;
+}
+
+.if-plain {
+  white-space: pre-wrap;
+}
+
+.if-md > :first-child {
+  margin-top: 0;
+}
+
+.if-md > :last-child {
+  margin-bottom: 0;
+}
+
+/* كل مقطع Markdown يُغلف في div مستقل داخل renderMarkdown */
+.if-md > div > :first-child {
+  margin-top: 0;
+}
+
+.if-md > div > :last-child {
+  margin-bottom: 0;
+}
+
+.if-md h1,
+.if-md h2,
+.if-md h3,
+.if-md h4,
+.if-md h5,
+.if-md h6 {
+  margin: 24px 0 8px;
+  color: var(--if-ink);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.if-md h3 {
+  font-size: 18px;
+}
+
+.if-md h4,
+.if-md h5,
+.if-md h6 {
+  font-size: 16px;
+}
+
+.if-md p {
+  margin: 12px 0;
+}
+
+.if-md strong {
+  color: var(--if-ink);
+  font-weight: 600;
+}
+
+.if-md em {
+  font-style: italic;
+}
+
+.if-md del {
+  color: var(--if-graphite);
+}
+
+.if-md a {
+  color: var(--if-sand);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--if-sand) 55%, transparent);
+  text-underline-offset: 2px;
+}
+
+.if-md a:hover {
+  color: var(--if-ink);
+}
+
+.if-md ul,
+.if-md ol {
+  margin: 12px 0;
+  padding-inline-start: 24px;
+}
+
+.if-md ul {
+  list-style: disc;
+}
+
+.if-md ol {
+  list-style: decimal;
+}
+
+.if-md li {
+  margin: 4px 0;
+  padding-inline-start: 2px;
+}
+
+.if-md li > p {
+  margin: 4px 0;
+}
+
+.if-md li::marker {
+  color: var(--if-graphite);
+}
+
+.if-md blockquote {
+  margin: 16px 0;
+  padding-inline-start: 16px;
+  border-inline-start: 2px solid var(--if-warm-mist);
+  color: var(--if-graphite);
+}
+
+.if-md blockquote p {
+  margin: 6px 0;
+}
+
+.if-md hr {
+  margin: 20px 0;
+  border: 0;
+  border-top: 1px solid var(--if-warm-mist);
+}
+
+.if-md code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  padding: 2px 6px;
+  border: 1px solid var(--if-warm-mist);
+  border-radius: var(--if-radius-sm);
+  background: var(--if-soft-paper);
+  color: var(--if-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
+  font-size: 13px;
+}
+
+.if-md pre {
+  direction: ltr;
+  margin: 16px 0;
+  padding: 16px;
+  overflow-x: auto;
+  border: 1px solid var(--if-warm-mist);
+  border-radius: var(--if-radius-md);
+  background: var(--if-soft-paper);
+  text-align: left;
+}
+
+.if-md pre code {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.if-table {
+  margin: 16px 0;
+  overflow: hidden;
+  border: 1px solid var(--if-warm-mist);
+  border-radius: var(--if-radius-md);
+  background: var(--if-soft-paper);
+}
+
+.if-table-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--if-warm-mist);
+}
+
+.if-table-label {
+  color: var(--if-graphite);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.if-table-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--if-radius-sm);
+  background: transparent;
+  color: var(--if-graphite);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.if-table-copy:hover {
+  background: var(--if-parchment);
+  color: var(--if-ink);
+}
+
+.if-table-copy:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--if-sand) 35%, transparent);
+  outline-offset: 2px;
+}
+
+.if-table-copy svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.if-table-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 16px 10px;
+}
+
+.if-md .if-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.if-md .if-table thead {
+  color: var(--if-graphite);
+}
+
+.if-md .if-table th {
+  padding: 0 12px 8px;
+  border-bottom: 1px solid var(--if-warm-mist);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.if-md .if-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--if-warm-mist);
+  color: var(--if-ink);
+  font-size: 14px;
+  line-height: 1.75;
+  text-align: start;
+  vertical-align: top;
+}
+
+.if-md .if-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* في المساحات الضيقة (الجوال واللوحة الجانبية) يتحول الجدول
+   إلى بطاقات رأسية بدل التمرير الأفقي، مع عنوان لكل خلية. */
+@container (max-width: 600px) {
+  .if-table-caption {
+    padding: 8px 12px;
+  }
+
+  .if-table-scroll {
+    overflow-x: visible;
+    padding: 8px 12px 12px;
+  }
+
+  .if-md .if-table table,
+  .if-md .if-table thead,
+  .if-md .if-table tbody,
+  .if-md .if-table tr,
+  .if-md .if-table th,
+  .if-md .if-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .if-md .if-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .if-md .if-table tbody tr {
+    padding: 8px 12px;
+    border: 1px solid var(--if-warm-mist);
+    border-radius: var(--if-radius-sm);
+    background: var(--if-soft-paper);
+  }
+
+  .if-md .if-table tbody tr + tr {
+    margin-top: 6px;
+  }
+
+  /* الخلية سطر واحد: عنوان العمود بجانب القيمة بدل سطرين متباعدين،
+     حتى لا يستهلك الجدول الصغير مئات البكسلات على الجوال. */
+  .if-md .if-table td {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: 0;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .if-md .if-table td + td {
+    margin-top: 0;
+    padding-top: 4px;
+    border-top: 0;
+  }
+
+  .if-md .if-table td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 34%;
+    margin: 0;
+    color: var(--if-graphite);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  .if-poetry-body {
+    padding: 12px;
+  }
+
+  .if-verse {
+    gap: 12px;
+    padding: 5px 0;
+  }
+
+  .if-verse span {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .if-verse span + span {
+    padding-inline-start: 12px;
+  }
+}
+
+@container (max-width: 380px) {
+  .if-verse {
+    gap: 8px;
+  }
+
+  .if-verse span {
+    font-size: 14px;
+  }
+
+  .if-verse span + span {
+    padding-inline-start: 8px;
+  }
+}
+
+.if-md input[type="checkbox"] {
+  margin-inline-end: 6px;
+  accent-color: var(--if-sand);
+  vertical-align: middle;
+}
+
+.if-md img {
+  max-width: 100%;
+  margin: 12px 0;
+  border: 1px solid var(--if-warm-mist);
+  border-radius: var(--if-radius-md);
+}
+
+/* أبيات الشعر العمودي */
+.if-poetry {
+  margin: 16px 0;
+  overflow: hidden;
+  border: 1px solid var(--if-warm-mist);
+  border-radius: var(--if-radius-md);
+  background: var(--if-soft-paper);
+}
+
+.if-poetry figcaption {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--if-warm-mist);
+  color: var(--if-graphite);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.if-poetry-body {
+  padding: 14px 16px;
+}
+
+.if-verse {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(12px, 4cqw, 24px);
+  padding: 6px 0;
+}
+
+.if-verse + .if-verse {
+  border-top: 1px solid
+    color-mix(in srgb, var(--if-warm-mist) 55%, transparent);
+}
+
+.if-verse span {
+  min-width: 0;
+  color: var(--if-ink);
+  font-size: 16px;
+  line-height: 1.95;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.if-verse span + span {
+  padding-inline-start: clamp(12px, 4cqw, 24px);
+  border-inline-start: 1px solid var(--if-warm-mist);
+}
+
+/* ------------------------------------------------------------
+   9. مؤشرات البث
+   ------------------------------------------------------------ */
+.if-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0;
+}
+
+.if-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--if-graphite);
+  animation: if-pulse 1.2s ease-in-out infinite;
+}
+
+.if-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.if-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.if-status {
+  display: inline-block;
+  padding: 6px 0;
+  color: var(--if-graphite);
+  font-size: 0.92em;
+  animation: if-status-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes if-status-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.if-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-inline-start: 2px;
+  background: var(--if-graphite);
+  vertical-align: -0.12em;
+  animation: if-blink 1s steps(2, start) infinite;
+}
+
+@keyframes if-pulse {
+  0%,
+  80%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.75);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes if-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* ------------------------------------------------------------
+   10. شريط الكتابة
+   ------------------------------------------------------------ */
+.if-composer-shell {
+  position: relative;
+  flex-shrink: 0;
+  padding: 8px clamp(14px, 4vw, 24px) max(14px, env(safe-area-inset-bottom));
+  background: var(--if-parchment);
+}
+
+/* تلاشٍ خفيف أعلى شريط الإدخال حتى لا يُقصّ آخر سطر من الرد بحدّ حاد. */
+.if-composer-shell::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: 18px;
+  background: linear-gradient(to top, var(--if-parchment) 30%, transparent);
+  pointer-events: none;
+}
+
+/* زر العودة إلى آخر الرد: يظهر عند الابتعاد عن نهاية المحادثة. */
+.if-jump {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 1px solid var(--if-warm-mist);
+  border-radius: var(--if-radius-full);
+  background: var(--if-soft-paper);
+  color: var(--if-graphite);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: var(--if-shadow-fab);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.18s ease, transform 0.18s ease,
+    visibility 0s linear 0.18s;
+}
+
+.if-jump.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s;
+}
+
+.if-jump svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.if-jump:hover,
+.if-jump:focus-visible {
+  border-color: var(--if-sand);
+  color: var(--if-ink);
+}
+
+/* تأكيد «محادثة جديدة» داخل اللغة البصرية للوحة. */
+.if-confirm {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 7;
+  width: min(360px, calc(100% - 24px));
+  padding: 14px;
+  border: 1px solid var(--if-warm-mist);
+  border-radius: var(--if-radius-lg);
+  background: var(--if-soft-paper);
+  box-shadow: var(--if-shadow-fab);
+  transform: translateX(-50%);
+  text-align: start;
+}
+
+.if-confirm-text {
+  margin: 0 0 12px;
+  color: var(--if-ink);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.if-confirm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.if-confirm-cancel,
+.if-confirm-ok {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--if-radius-full);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.if-confirm-cancel {
+  border: 1px solid var(--if-warm-mist);
+  background: transparent;
+  color: var(--if-graphite);
+}
+
+.if-confirm-cancel:hover {
+  border-color: var(--if-graphite);
+  color: var(--if-ink);
+}
+
+.if-confirm-ok {
+  border: 1px solid transparent;
+  background: var(--if-danger);
+  color: var(--if-parchment);
+}
+
+.if-confirm-ok:hover {
+  background: color-mix(in srgb, var(--if-danger) 88%, var(--if-ink));
+}
+
+.if-composer-width {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.if-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--if-warm-mist);
+  border-radius: var(--if-radius-lg);
+  background: var(--if-soft-paper);
+  color: var(--if-ink);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.if-alert svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  color: var(--if-danger);
+}
+
+.if-alert.is-quota {
+  border-color: color-mix(in srgb, var(--if-danger) 35%, var(--if-warm-mist));
+  background: var(--if-danger-soft);
+}
+
+.if-composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--if-warm-mist);
+  border-radius: 22px;
+  background: var(--if-soft-paper);
+  box-shadow: var(--if-shadow-subtle);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.if-composer:focus-within {
+  border-color: color-mix(
+    in srgb,
+    var(--if-sand) 45%,
+    var(--if-warm-mist)
+  );
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--if-sand) 16%, transparent);
+}
+
+.if-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  max-height: 168px;
+  padding: 9px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--if-ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.55;
+  overflow-y: hidden;
+  overscroll-behavior: contain;
+  resize: none;
+  outline: none;
+}
+
+.if-input::placeholder {
+  color: var(--if-graphite);
+  opacity: 1;
+}
+
+.if-input:disabled {
+  opacity: 0.6;
+}
+
+.if-composer-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  align-self: end;
+}
+
+.if-send {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--if-sand);
+  color: var(--if-on-sand);
+  cursor: pointer;
+  transition: background-color 0.18s ease, opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+.if-send:hover,
+.if-send:focus-visible {
+  background: color-mix(in srgb, var(--if-sand) 86%, var(--if-ink));
+  color: var(--if-on-sand);
+  outline: none;
+}
+
+.if-send:active {
+  transform: scale(0.94);
+}
+
+.if-send:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.if-send svg {
+  width: 20px;
+  height: 20px;
+}
+
+.if-stop {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--if-warm-mist);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--if-graphite);
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.if-stop:hover,
+.if-stop:focus-visible {
+  border-color: var(--if-graphite);
+  color: var(--if-ink);
+  outline: none;
+}
+
+.if-stop-square {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: currentColor;
+}
+
+.if-disclaimer {
+  margin: 8px 2px 0;
+  color: var(--if-graphite);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.if-disclaimer strong {
+  color: var(--if-graphite);
+  font-weight: 500;
+}
+
+.if-disclaimer-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.if-disclaimer-sub a {
+  color: var(--if-graphite);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ------------------------------------------------------------
+   11. الجوال والشاشات الصغيرة
+   ------------------------------------------------------------ */
+@media (max-height: 660px) {
+  .if-empty {
+    min-height: 0;
+    padding-top: 4px;
+    padding-bottom: 12px;
+    justify-content: flex-start;
+  }
+
+  .if-empty-mark {
+    display: none;
+  }
+
+  .if-empty-title {
+    margin-bottom: 14px;
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 900px) {
+  .if-overlay {
+    align-items: center;
+    padding: 32px 24px;
+  }
+
+  .if-overlay .if-sheet {
+    border-radius: var(--if-sheet-radius);
+    max-height: min(86dvh, 840px);
+    transform: translate3d(0, 24px, 0) scale(0.99);
+  }
+
+  /* على الشاشات الكبيرة تبقى الزوايا مستديرة عند التوسيع */
+  .if-overlay.is-expanded .if-sheet {
+    border-radius: var(--if-sheet-radius);
+  }
+
+  .if-overlay.is-open .if-sheet {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .if-page-stage {
+    align-items: center;
+    padding: 32px 24px;
+  }
+
+  .if-sheet--page {
+    height: min(86dvh, 860px);
+    border-radius: var(--if-sheet-radius);
+  }
+}
+
+/* ============================================================
+   الوضع الجانبي: ابن فارس على يمين الشاشة وروافد على اليسار
+   (اللابتوب والكمبيوتر والآيباد)
+   ============================================================ */
+@media (min-width: 768px) {
+  :root {
+    --if-side-width: clamp(320px, 32vw, 440px);
+  }
+
+  body.if-side-open {
+    padding-right: var(--if-side-width);
+  }
+
+  body.if-side-open .site-header {
+    right: var(--if-side-width);
+  }
+
+  body.if-side-open .if-bar {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .if-overlay {
+    inset: 0 0 0 auto;
+    width: var(--if-side-width);
+    height: 100vh;
+    height: 100dvh;
+    padding: 0;
+    align-items: stretch;
+    justify-content: flex-start;
+    overflow: hidden;
+    background: transparent;
+    pointer-events: none;
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .if-overlay .if-sheet {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    max-height: none;
+    border-radius: 0;
+    box-shadow: -12px 0 48px rgba(39, 37, 30, 0.18),
+      0 0 0 1px color-mix(in srgb, var(--if-warm-mist) 75%, transparent);
+    transform: translate3d(100%, 0, 0);
+    pointer-events: auto;
+  }
+
+  .if-overlay.is-open .if-sheet {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .if-overlay.is-expanded .if-sheet {
+    border-radius: 0;
+  }
+
+  .if-overlay .if-sheet-handle {
+    display: none;
+  }
+
+  /* مساحة أمان أسفل اللوحة فوق مؤشر iPad المنزلي */
+  body.if-side-open .if-composer-shell {
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+}
+
+/* عندما يضيق المحتوى بعد فتح اللوحة: قائمة روافد تتحول إلى درج من اليسار
+   حتى لا يزدحم شريط التنقل، مع شبكات بطاقات أنسب للمساحة المتبقية. */
+@media (min-width: 768px) and (max-width: 1100px) {
+  body.if-side-open .menu-toggle {
+    display: flex;
+  }
+
+  body.if-side-open .nav-actions .theme-toggle {
+    display: none;
+  }
+
+  body.if-side-open .nav-links {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: auto;
+    width: min(78%, 290px);
+    height: calc(100vh - var(--nav-height));
+    height: calc(100dvh - var(--nav-height));
+    background-color: var(--rawafid-surface);
+    border-right: 1px solid var(--rawafid-border);
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-md) var(--space-sm);
+    gap: var(--space-xs);
+    overflow-y: auto;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.28s ease, visibility 0.28s ease;
+    z-index: 999;
+  }
+
+  body.if-side-open .nav-links.is-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  html:not([data-theme="dark"]) body.if-side-open .nav-links {
+    background-color: var(--rawafid-primary);
+    border-right-color: var(--rawafid-primary-dark);
+  }
+
+  body.if-side-open .nav-links li {
+    border-bottom: 1px solid var(--rawafid-border);
+  }
+
+  html:not([data-theme="dark"]) body.if-side-open .nav-links li {
+    border-bottom-color: rgba(255, 255, 255, 0.18);
+  }
+
+  body.if-side-open .nav-links li:last-child {
+    border-bottom: none;
+  }
+
+  body.if-side-open .nav-links a {
+    padding: 14px 12px;
+    font-size: var(--text-base);
+    border-bottom: none;
+    border-radius: var(--radius-sm);
+  }
+
+  html:not([data-theme="dark"]) body.if-side-open .nav-links a {
+    color: var(--rawafid-white);
+  }
+
+  body.if-side-open .nav-links a.active,
+  body.if-side-open .nav-links a:hover,
+  body.if-side-open .nav-links a:focus-visible {
+    color: var(--rawafid-primary);
+    background-color: var(--rawafid-primary-soft);
+    border-radius: var(--radius-sm);
+  }
+
+  html:not([data-theme="dark"]) body.if-side-open .nav-links a.active,
+  html:not([data-theme="dark"]) body.if-side-open .nav-links a:hover,
+  html:not([data-theme="dark"]) body.if-side-open .nav-links a:focus-visible {
+    color: var(--rawafid-white);
+    background-color: rgba(255, 255, 255, 0.16);
+  }
+
+  html:not([data-theme="dark"]) body.if-side-open .nav-links .theme-toggle-mobile {
+    color: var(--rawafid-white);
+  }
+
+  html:not([data-theme="dark"]) body.if-side-open .nav-links .theme-toggle-mobile:hover,
+  html:not([data-theme="dark"]) body.if-side-open .nav-links .theme-toggle-mobile:focus-visible {
+    color: var(--rawafid-white);
+    background-color: rgba(255, 255, 255, 0.16);
+  }
+
+  body.if-side-open .nav-links .theme-toggle-mobile {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    width: 100%;
+    padding: 14px 12px;
+    color: var(--rawafid-text);
+    font-family: inherit;
+    font-size: var(--text-base);
+    font-weight: var(--font-bold);
+    border-radius: var(--radius-sm);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  body.if-side-open .nav-links .theme-toggle-mobile:hover,
+  body.if-side-open .nav-links .theme-toggle-mobile:focus-visible {
+    color: var(--rawafid-primary);
+    background-color: var(--rawafid-primary-soft);
+  }
+
+  body.if-side-open .nav-links .theme-toggle-mobile .icon-sun {
+    display: none;
+  }
+
+  html[data-theme="dark"] body.if-side-open .nav-links .theme-toggle-mobile .icon-moon {
+    display: none;
+  }
+
+  html[data-theme="dark"] body.if-side-open .nav-links .theme-toggle-mobile .icon-sun {
+    display: block;
+  }
+
+  body.if-side-open .nav-overlay.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  body.if-side-open .courses-container.grid-view {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.if-side-open .blog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .if-topbar {
+    padding: 8px 14px 10px;
+  }
+
+  .if-brand-name {
+    font-size: 17px;
+  }
+
+  .if-circle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .if-quota-ring,
+  .if-quota-ring svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .if-topbar-actions {
+    gap: 8px;
+  }
+
+  .if-thread {
+    padding: 20px 16px 14px;
+  }
+
+  .if-empty {
+    padding: 16px 0 22px;
+  }
+
+  .if-empty-title {
+    font-size: 21px;
+  }
+
+  .if-msg {
+    padding-bottom: 24px;
+  }
+
+  .if-msg-body,
+  .if-md {
+    font-size: 16px;
+  }
+
+  .if-verse {
+    gap: 10px;
+  }
+
+  .if-verse span {
+    font-size: 15px;
+  }
+
+  /* أهداف لمس مريحة على الجوال */
+  .if-copy {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+
+  .if-sources summary {
+    min-height: 44px;
+    padding: 12px;
+  }
+
+  .if-table-copy {
+    min-height: 38px;
+    padding: 6px 10px;
+  }
+
+  .if-jump {
+    min-height: 40px;
+  }
+
+  .if-composer-shell {
+    padding: 6px 12px max(10px, env(safe-area-inset-bottom));
+  }
+
+  .if-disclaimer {
+    margin-top: 6px;
+    font-size: 12px;
+  }
+}
+
+/* شاشات ضيقة جداً (320–400px): نضغط الترويسة حتى تبقى أزرارها كاملة. */
+@media (max-width: 400px) {
+  .if-circle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .if-brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .if-brand-mark img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .if-brand-name {
+    font-size: 16px;
+  }
+
+  .if-topbar-actions {
+    gap: 4px;
+  }
+}
+
+/* على الشاشات القصيرة جداً نختصر رأس اللوحة */
+@media (max-height: 620px) {
+  .if-sheet-handle {
+    margin-top: 6px;
+  }
+
+  .if-topbar {
+    padding-top: 6px;
+    padding-bottom: 8px;
+  }
+}
+
+@media (max-height: 560px) {
+  .if-overlay .if-sheet {
+    max-height: 94dvh;
+  }
+
+  .if-empty-title {
+    font-size: 19px;
+  }
+}
+
+/* الشاشات الأفقية القصيرة (جوال مُدار): نقلّل الهيكل حتى تبقى المحادثة مقروءة. */
+@media (max-height: 520px) {
+  .if-sheet-handle {
+    display: none;
+  }
+
+  .if-disclaimer-sub {
+    display: none;
+  }
+
+  .if-disclaimer {
+    margin-top: 4px;
+  }
+
+  .if-topbar {
+    padding-top: 4px;
+    padding-bottom: 6px;
+  }
+
+  .if-composer-shell {
+    padding-top: 4px;
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+  }
+
+  .if-circle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .if-input {
+    max-height: min(168px, 28dvh);
+  }
+
+  .if-msg {
+    padding-bottom: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .if-quota-ring,
+  .if-quota-ring svg {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* ------------------------------------------------------------
+   12. حلقة التركيز ولوحة المفاتيح
+   ------------------------------------------------------------ */
+/* أزرار بلا حدود مرئية تحتاج حلقة تركيز واضحة (2.4.7). */
+.if-send:focus-visible,
+.if-stop:focus-visible,
+.if-copy:focus-visible,
+.if-jump:focus-visible,
+.if-confirm-cancel:focus-visible,
+.if-confirm-ok:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--if-sand) 70%, transparent);
+  outline-offset: 2px;
+}
+
+/* لوحة المفاتيح على الجوال: نرفع اللوحة فوقها بدل أن تغطي شريط الإدخال. */
+.if-overlay.is-keyboard {
+  padding-bottom: var(--if-kb, 0px);
+}
+
+.if-overlay.is-keyboard .if-sheet {
+  max-height: calc(var(--if-vv-h, 88dvh) - 12px);
+}
+
+/* ------------------------------------------------------------
+   13. تقليل الحركة والطباعة
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .if-page *,
+  .if-page *::before,
+  .if-page *::after,
+  .if-overlay,
+  .if-overlay * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .if-bar-mark.is-activity .if-fab-activity {
+    animation: none;
+  }
+}
+
+@media print {
+  .if-page {
+    height: auto;
+    overflow: visible;
+  }
+
+  .if-overlay,
+  .if-topbar,
+  .if-composer-shell,
+  .if-msg-actions {
+    display: none !important;
+  }
+
+  .if-main {
+    overflow: visible;
+  }
+}
