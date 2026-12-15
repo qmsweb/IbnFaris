@@ -420,22 +420,18 @@
     }
 
     function saveDraft() {
+      // لا نحفظ المسودة على الجهاز؛ نكتفي بمسح أي نسخة قديمة.
       try {
-        var value = els.input.value;
-        if (value.trim()) sessionStorage.setItem(DRAFT_KEY, value);
-        else sessionStorage.removeItem(DRAFT_KEY);
+        sessionStorage.removeItem(DRAFT_KEY);
       } catch (error) {
         // التخزين قد يكون معطلاً.
       }
     }
 
     function restoreDraft() {
+      // لا نستعيد مسودة محفوظة من متصفح الجهاز.
       try {
-        var value = sessionStorage.getItem(DRAFT_KEY);
-        if (value) {
-          els.input.value = value;
-          autoGrow();
-        }
+        sessionStorage.removeItem(DRAFT_KEY);
       } catch (error) {
         // التخزين قد يكون معطلاً.
       }
@@ -508,41 +504,13 @@
     }
 
     function readSavedHistory() {
+      // لا نستعيد أي محادثة من ذاكرة المتصفح.
       try {
-        var raw = sessionStorage.getItem(HISTORY_KEY);
-        if (!raw) return [];
-
-        var data = JSON.parse(raw);
-        if (
-          !data ||
-          data.version !== HISTORY_VERSION ||
-          !Array.isArray(data.messages)
-        ) {
-          return [];
-        }
-
-        if (
-          typeof data.savedAt === "number" &&
-          Date.now() - data.savedAt > HISTORY_MAX_AGE_MS
-        ) {
-          sessionStorage.removeItem(HISTORY_KEY);
-          return [];
-        }
-
-        return data.messages
-          .filter(validSavedMessage)
-          .map(function (message) {
-            return {
-              role: message.role,
-              content: message.content,
-              sources: savedSources(message.sources),
-              grounding: sourceText(message.grounding, 20),
-              tools: sanitizeSavedTools(message.tools),
-            };
-          });
+        sessionStorage.removeItem(HISTORY_KEY);
       } catch (error) {
-        return [];
+        // التخزين قد يكون معطلاً.
       }
+      return [];
     }
 
     function writeSavedHistory() {
@@ -551,59 +519,11 @@
         state.saveTimer = null;
       }
 
+      // لا نحفظ المحادثة في متصفح الجهاز إطلاقًا؛ المحادثات تُحفظ في الحساب فقط.
       try {
-        var messages = state.messages
-          .map(function (message) {
-            var tools = sanitizeSavedTools(
-              Array.isArray(message.toolActions) &&
-                message.toolActions.length > 0
-                ? message.toolActions
-                : parseToolActions(message.content)
-            );
-
-            return {
-              role: message.role,
-              content: cleanAnswer(message.content),
-              sources: savedSources(message.sources),
-              grounding: sourceText(message.grounding, 20),
-              tools: tools,
-            };
-          })
-          .filter(function (message) {
-            // رسالة بلا نص قد تكون بطاقة أداة فقط، فلا نضيّعها.
-            return Boolean(message.content) || message.tools.length > 0;
-          });
-
-        if (!messages.length) {
-          sessionStorage.removeItem(HISTORY_KEY);
-          return;
-        }
-
-        var totalChars = messages.reduce(function (sum, message) {
-          return sum + message.content.length;
-        }, 0);
-
-        // نحذف الأقدم أولًا، ونبقي رسالة المستخدم الأخيرة على الأقل.
-        while (messages.length > 2 && totalChars > HISTORY_MAX_CHARS) {
-          var removed = messages.shift();
-          totalChars -= removed ? removed.content.length : 0;
-        }
-
-        while (messages.length > 1 && messages[0].role === "assistant") {
-          totalChars -= messages[0].content.length;
-          messages.shift();
-        }
-
-        sessionStorage.setItem(
-          HISTORY_KEY,
-          JSON.stringify({
-            version: HISTORY_VERSION,
-            savedAt: Date.now(),
-            messages: messages,
-          })
-        );
+        sessionStorage.removeItem(HISTORY_KEY);
       } catch (error) {
-        // التخزين قد يكون ممتلئاً أو معطلاً.
+        // التخزين قد يكون معطلاً.
       }
     }
 

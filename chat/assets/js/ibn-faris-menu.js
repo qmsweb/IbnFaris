@@ -124,21 +124,28 @@
       return state.userId ? ACTIVE_KEY + ":" + state.userId : ACTIVE_KEY;
     }
 
-    function rememberActive() {
+    function clearLegacyActive() {
+      // تنظيف أي معرّف محادثة نشطة خزّنه المتصفح في نسخ سابقة.
       try {
-        if (state.activeId) localStorage.setItem(activeStorageKey(), state.activeId);
-        else localStorage.removeItem(activeStorageKey());
+        localStorage.removeItem(ACTIVE_KEY);
+        localStorage.removeItem(ACTIVE_KEY + ":" + (state.userId || ""));
+        for (var i = localStorage.length - 1; i >= 0; i -= 1) {
+          var key = localStorage.key(i);
+          if (key && key.indexOf(ACTIVE_KEY) === 0) localStorage.removeItem(key);
+        }
       } catch (error) {
         // التخزين قد يكون معطلًا.
       }
     }
 
+    function rememberActive() {
+      // لا نحفظ المحادثة النشطة في متصفح الجهاز؛ كل دخول يبدأ بمحادثة جديدة.
+      clearLegacyActive();
+    }
+
     function readActive() {
-      try {
-        return localStorage.getItem(activeStorageKey());
-      } catch (error) {
-        return null;
-      }
+      clearLegacyActive();
+      return null;
     }
 
     function makeTitle(messages) {
@@ -610,6 +617,7 @@
     // المصادقة والتهيئة
     // ----------------------------------------------------------
     function handleAuthChange() {
+      clearLegacyActive();
       var user = currentUser();
       var signedIn = Boolean(user && user.id && token());
       var previousUser = state.userId;
@@ -625,32 +633,15 @@
       }
 
       if (previousUser !== state.userId) {
-        state.activeId = readActive();
+        // لا نستعيد المحادثة الأخيرة تلقائيًا؛ نبدأ دائمًا بمحادثة جديدة،
+        // والمحادثات المحفوظة تبقى متاحة في القائمة لاختيارها يدويًا.
+        state.activeId = null;
         state.savedCount = 0;
+        clearLegacyActive();
+        if (chat.getMessages().length > 0) chat.reset();
       }
 
       refreshList();
-
-      if (state.activeId && chat.getMessages().length === 0) {
-        var id = state.activeId;
-        var path =
-          "/conversation_messages?select=id,role,content,sources,tools,created_at" +
-          "&conversation_id=eq." +
-          encodeURIComponent(id) +
-          "&user_id=eq." +
-          encodeURIComponent(state.userId) +
-          "&order=created_at.asc,id.asc";
-        request(path)
-          .then(function (rows) {
-            var list = (Array.isArray(rows) ? rows : []).map(normalizeStoredMessage);
-            if (!list.length) return;
-            chat.loadConversation(list);
-            state.savedCount = list.length;
-          })
-          .catch(function () {});
-      } else if (state.activeId) {
-        state.savedCount = chat.getMessages().length;
-      }
     }
 
     document.addEventListener("rawafid:auth", handleAuthChange);
