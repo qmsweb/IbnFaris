@@ -775,6 +775,193 @@ html[data-theme="dark"] .ifs-view {
 }
 
 /* ------------------------------------------------------------
+   5.1 زر الاشتراك وصفحة الباقات
+   ------------------------------------------------------------ */
+.ifs-tile--wide {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-height: 0;
+  padding: 12px 14px;
+}
+
+.ifs-tile-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  text-align: start;
+}
+
+.ifs-tile-sub {
+  color: var(--ifs-graphite);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.ifs-tile--wide .ifs-chevron {
+  margin-inline-start: auto;
+}
+
+.ifs-sub {
+  z-index: 40;
+  animation: ifv-view-in 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ifsub-body {
+  gap: 16px;
+}
+
+.ifsub-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ifsub-title {
+  margin: 0;
+  color: var(--ifs-ink);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.ifsub-lead {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--ifs-graphite);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.ifsub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+.ifsub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--ifs-warm-mist);
+  border-radius: var(--ifs-radius-md);
+  background: var(--ifs-soft-paper);
+  color: var(--ifs-ink);
+}
+
+.ifsub-card--paid {
+  border-color: color-mix(in srgb, var(--ifs-sand) 40%, var(--ifs-warm-mist));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ifs-sand) 10%, var(--ifs-soft-paper)),
+    var(--ifs-soft-paper) 55%
+  );
+}
+
+.ifsub-card-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.ifsub-card-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ifsub-card-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 9px;
+  border: 1px solid color-mix(in srgb, var(--ifs-sand) 32%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ifs-sand) 10%, transparent);
+  color: var(--ifs-sand);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.ifsub-price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed color-mix(in srgb, var(--ifs-sand) 28%, var(--ifs-warm-mist));
+}
+
+.ifsub-amount {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ifsub-cur {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ifs-ink);
+}
+
+.ifsub-per {
+  margin-inline-start: auto;
+  color: var(--ifs-ash);
+  font-size: 11.5px;
+}
+
+.ifsub-features {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ifs-graphite);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.ifsub-features li {
+  position: relative;
+  padding-inline-start: 14px;
+}
+
+.ifsub-features li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  inset-inline-start: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ifs-sand);
+  opacity: 0.7;
+}
+
+.ifsub-help {
+  margin-top: auto;
+}
+
+@media (max-width: 640px) {
+  .ifsub-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ifsub-card {
+    padding: 13px 14px;
+  }
+}
+
+/* ------------------------------------------------------------
    6. نافذة إعدادات الحساب: الاسم وصورته الرمزية
    ------------------------------------------------------------ */
 .ifu-body {

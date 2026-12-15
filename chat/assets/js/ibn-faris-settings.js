@@ -32,6 +32,9 @@
     accountBusy: false,
     accountTimer: null,
     subscriberRequestId: 0,
+    subscription: null,
+    subscriptionTrigger: null,
+    isSubscriptionOpen: false,
   };
 
   var ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
@@ -182,6 +185,82 @@
       view.querySelectorAll("[data-ifv-digit]")
     );
     return view;
+  }
+
+  function ensureSubscription() {
+    if (state.subscription && document.contains(state.subscription)) {
+      return state.subscription;
+    }
+
+    var view = document.getElementById("ifs-subscription");
+    if (!view) return null;
+
+    state.subscription = view;
+    return view;
+  }
+
+  function openSubscription(trigger) {
+    if (state.isSubscriptionOpen) return;
+
+    var view = ensureSubscription();
+    if (!view) return;
+
+    if (!state.isOpen) open(trigger);
+    closeVoucher(true);
+    closeAccount(true);
+
+    state.subscriptionTrigger = trigger || null;
+    if (trigger) trigger.setAttribute("aria-expanded", "true");
+
+    if (state.view) state.view.setAttribute("inert", "");
+
+    view.hidden = false;
+    view.setAttribute("aria-hidden", "false");
+    state.isSubscriptionOpen = true;
+
+    var body = view.querySelector(".ifs-body");
+    if (body) body.scrollTop = 0;
+
+    window.requestAnimationFrame(function () {
+      var back = view.querySelector("[data-ifs-sub-close]");
+      if (!back) return;
+      try {
+        back.focus({ preventScroll: true });
+      } catch (error) {
+        back.focus();
+      }
+    });
+  }
+
+  // fromSettings = أُغلقت نافذة الإعدادات نفسها، فلا نعيد التركيز
+  // إلى عنصر داخلها لأنه سيصبح مخفياً.
+  function closeSubscription(fromSettings) {
+    if (!state.isSubscriptionOpen) return;
+
+    var view = state.subscription;
+    var trigger = state.subscriptionTrigger;
+
+    state.isSubscriptionOpen = false;
+
+    if (view) {
+      view.hidden = true;
+      view.setAttribute("aria-hidden", "true");
+    }
+
+    if (state.view && !state.isAccountOpen && !state.isVoucherOpen) {
+      state.view.removeAttribute("inert");
+    }
+
+    state.subscriptionTrigger = null;
+
+    if (trigger) trigger.setAttribute("aria-expanded", "false");
+    if (fromSettings || !trigger) return;
+
+    try {
+      trigger.focus({ preventScroll: true });
+    } catch (error) {
+      trigger.focus();
+    }
   }
 
   function ensureAccount() {
@@ -443,6 +522,7 @@
 
     if (!state.isOpen) open(trigger);
     closeAccount(true);
+    closeSubscription(true);
 
     state.voucherTrigger = trigger || null;
     if (trigger) trigger.setAttribute("aria-expanded", "true");
@@ -479,7 +559,7 @@
       view.setAttribute("aria-hidden", "true");
     }
 
-    if (state.view && !state.isAccountOpen) {
+    if (state.view && !state.isAccountOpen && !state.isSubscriptionOpen) {
       state.view.removeAttribute("inert");
     }
 
@@ -590,6 +670,7 @@
 
     if (!state.isOpen) open(trigger);
     closeVoucher(true);
+    closeSubscription(true);
 
     state.accountTrigger = trigger || null;
     if (trigger) trigger.setAttribute("aria-expanded", "true");
@@ -633,7 +714,7 @@
       view.setAttribute("aria-hidden", "true");
     }
 
-    if (state.view && !state.isVoucherOpen) {
+    if (state.view && !state.isVoucherOpen && !state.isSubscriptionOpen) {
       state.view.removeAttribute("inert");
     }
 
@@ -770,7 +851,9 @@
       ? state.account
       : state.isVoucherOpen
         ? state.voucher
-        : state.view;
+        : state.isSubscriptionOpen
+          ? state.subscription
+          : state.view;
     if (!scope) return [];
 
     return Array.prototype.filter.call(
@@ -849,6 +932,7 @@
 
     closeAccount(true);
     closeVoucher(true);
+    closeSubscription(true);
     state.isOpen = false;
     state.view.hidden = true;
     state.view.setAttribute("aria-hidden", "true");
@@ -1194,6 +1278,20 @@
       return;
     }
 
+    var subscriptionTrigger = closestFrom(event.target, "[data-ifs-subscription]");
+    if (subscriptionTrigger) {
+      event.preventDefault();
+      openSubscription(subscriptionTrigger);
+      return;
+    }
+
+    var subscriptionCloser = closestFrom(event.target, "[data-ifs-sub-close]");
+    if (subscriptionCloser) {
+      event.preventDefault();
+      closeSubscription();
+      return;
+    }
+
     var voucherCloser = closestFrom(event.target, "[data-ifv-close]");
     if (voucherCloser) {
       event.preventDefault();
@@ -1251,6 +1349,7 @@
         event.stopImmediatePropagation();
         if (state.isAccountOpen) closeAccount();
         else if (state.isVoucherOpen) closeVoucher();
+        else if (state.isSubscriptionOpen) closeSubscription();
         else close();
         return;
       }
@@ -1291,6 +1390,7 @@
 
     if (state.isAccountOpen) closeAccount(true);
     if (state.isVoucherOpen) closeVoucher(true);
+    if (state.isSubscriptionOpen) closeSubscription(true);
     if (state.isOpen) close();
   });
 
@@ -1301,5 +1401,7 @@
     closeVoucher: closeVoucher,
     openAccount: openAccount,
     closeAccount: closeAccount,
+    openSubscription: openSubscription,
+    closeSubscription: closeSubscription,
   };
 })();
