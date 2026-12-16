@@ -241,3 +241,149 @@ html[data-theme="dark"] .ifsp {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+
+/* ------------------------------------------------------------
+   الصفحة التعريفية الرئيسية (/)
+   ------------------------------------------------------------ */
+.ifl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px clamp(16px, 4vw, 28px);
+  border-bottom: 1px solid var(--ifs-warm-mist);
+}
+
+.ifl-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ifs-ink);
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ifl-brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--ifs-warm-mist);
+}
+
+.ifl-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--ifs-sand);
+  color: var(--ifs-on-sand);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ifl-cta--ghost {
+  border: 1px solid var(--ifs-warm-mist);
+  background: var(--ifs-soft-paper);
+  color: var(--ifs-ink);
+}
+
+.ifl-main {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  padding: clamp(28px, 6vw, 52px) clamp(18px, 5vw, 36px) 40px;
+}
+
+.ifl-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 58ch;
+}
+
+.ifl-hero h1 {
+  margin: 0;
+  color: var(--ifs-ink);
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.ifl-hero p {
+  margin: 0;
+  color: var(--ifs-graphite);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.ifl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.ifl-section h2 {
+  margin: 0 0 12px;
+  color: var(--ifs-ink);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ifl-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ifl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--ifs-warm-mist);
+  border-radius: var(--ifs-radius-md);
+  background: var(--ifs-soft-paper);
+}
+
+.ifl-card h3 {
+  margin: 0;
+  color: var(--ifs-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ifl-card p {
+  margin: 0;
+  color: var(--ifs-graphite);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.ifl-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 16px clamp(18px, 5vw, 36px) 26px;
+  border-top: 1px solid var(--ifs-warm-mist);
+  color: var(--ifs-graphite);
+  font-size: 13px;
+}
+
+.ifl-foot a {
+  color: var(--ifs-graphite);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .ifl-cards {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,20 +1,106 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ابن فارس</title>
-  <meta name="robots" content="noindex" />
-  <link rel="canonical" href="https://ibnfaris.com/chat/" />
-  <meta http-equiv="refresh" content="0; url=/chat/" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ابن فارس — مساعدك في علوم اللغة العربية</title>
+  <meta name="description" content="ابن فارس: مساعد ذكي متخصص في اللغة العربية — إعراب وصرف ومعاجم وبلاغة وشواهد، بإجابات مباشرة ومستندة إلى المصادر." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ibnfaris.com/" />
+  <meta property="og:title" content="ابن فارس — مساعدك في علوم اللغة العربية" />
+  <meta property="og:description" content="ابن فارس: مساعد ذكي متخصص في اللغة العربية — إعراب وصرف ومعاجم وبلاغة وشواهد، بإجابات مباشرة ومستندة إلى المصادر." />
+  <meta property="og:image" content="https://ibnfaris.com/chat/images/ibnfaris-icon.png" />
+  <meta property="og:url" content="https://ibnfaris.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_OM" />
+  <link rel="preload" as="font" type="font/woff2" href="/chat/fonts/thmanyahsans-Regular.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/chat/fonts/thmanyahsans-Bold.woff2" crossorigin />
+  <link rel="stylesheet" href="/chat/fonts/fonts.css?v=2" />
+  <link rel="stylesheet" href="/chat/assets/css/ibn-faris-pages.css?v=3" />
+  <link rel="stylesheet" href="/chat/assets/css/ibn-faris-settings.css?v=3" />
+  <link rel="icon" href="/chat/images/ibnfaris-icon.png" type="image/png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ابن فارس",
+    "url": "https://ibnfaris.com/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ar",
+    "description": "مساعد ذكي متخصص في اللغة العربية: الإعراب والصرف والمعاجم والبلاغة والشواهد، بإجابات موثقة بالمصادر."
+  }
+  </script>
   <script>
     (function () {
-      var target = "/chat/" + window.location.search + window.location.hash;
-      window.location.replace(target);
+      var savedTheme = localStorage.getItem('rawafed-theme');
+      document.documentElement.setAttribute(
+        'data-theme',
+        ['light', 'dark'].indexOf(savedTheme) !== -1 ? savedTheme : 'light'
+      );
     })();
   </script>
 </head>
-<body style="margin:0;background:#faf8f5;color:#27251e;font-family:system-ui,Tahoma,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center">
-  <p>جارٍ فتح المحادثة… <a href="/chat/" style="color:#8a6e4b">اضغط هنا إذا لم تُحوَّل تلقائيًا</a></p>
+<body class="ifsp">
+  <div class="ifsp-stage">
+    <div class="ifsp-shell">
+      <header class="ifl-head">
+        <a class="ifl-brand" href="/">
+          <img src="/chat/images/ibnfaris-icon.png" alt="" width="34" height="34" />
+          <span>ابن فارس</span>
+        </a>
+        <a class="ifl-cta" href="/chat/">ابدأ المحادثة</a>
+      </header>
+
+      <main class="ifl-main">
+        <section class="ifl-hero">
+          <h1>ابن فارس — مساعدك في علوم اللغة العربية</h1>
+          <p>
+            اسأل عن الإعراب والصرف والمعاجم والبلاغة والشواهد، فيجيبك ابن فارس مباشرةً،
+            ويستند إلى كتب اللغة والتراث ومحتوى روافد التعليمي، ثم إلى الويب عند الحاجة،
+            ويعرض قائمة بالمصادر أسفل الإجابة.
+          </p>
+          <div class="ifl-actions">
+            <a class="ifl-cta" href="/chat/">ابدأ المحادثة مجانًا</a>
+            <a class="ifl-cta ifl-cta--ghost" href="/chat/settings/subscription/">الباقات والأسعار</a>
+          </div>
+        </section>
+
+        <section class="ifl-section" aria-labelledby="ifl-features">
+          <h2 id="ifl-features">ماذا يقدّم لك؟</h2>
+          <div class="ifl-cards">
+            <article class="ifl-card">
+              <h3>إعراب وصرف</h3>
+              <p>إعراب الجملة كلمةً كلمة مع الموقع والعلامة والسبب، وتحليل الصرف والوزن.</p>
+            </article>
+            <article class="ifl-card">
+              <h3>معاجم وبلاغة</h3>
+              <p>معاني المفردات وجذورها من كتب اللغة، والصور البيانية والأساليب البلاغية.</p>
+            </article>
+            <article class="ifl-card">
+              <h3>مصادر تُراجعها</h3>
+              <p>قائمة المصادر أسفل كل إجابة، وتنبيه صريح عندما لا يكون للجواب مصدر مسترجع.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="ifl-section" aria-labelledby="ifl-how">
+          <h2 id="ifl-how">كيف يجيب؟</h2>
+          <p style="margin:0;color:var(--ifs-graphite);font-size:14px;line-height:1.9">
+            يجيب ابن فارس اعتمادًا على ثلاث طبقات: مقاطع من كتب اللغة والتراث، ومحتوى منصة روافد
+            من المقررات والمقالات، ثم نتائج بحث من الويب عند الحاجة. التفاصيل الكاملة في صفحة
+            <a href="/chat/licenses/" style="color:var(--ifs-sand)">المصادر والترخيص</a>.
+          </p>
+        </section>
+      </main>
+
+      <footer class="ifl-foot">
+        <span>ابن فارس مساعد تعليمي قد يخطئ؛ تحقّق من المصادر.</span>
+        <a href="/chat/about/">حول ابن فارس</a>
+        <a href="/chat/licenses/">المصادر والترخيص</a>
+        <a href="/chat/settings/subscription/">الاشتراك</a>
+      </footer>
+    </div>
+  </div>
 </body>
 </html>
