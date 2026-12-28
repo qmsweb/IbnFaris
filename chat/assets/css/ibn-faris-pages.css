@@ -315,6 +315,15 @@ html[data-theme="dark"] .ifsp {
   line-height: 1.35;
 }
 
+.ifl-hero .ifl-hero-sub {
+  display: block;
+  margin-top: 4px;
+  color: var(--ifs-graphite);
+  font-size: clamp(17px, 2.6vw, 22px);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
 .ifl-hero p {
   margin: 0;
   color: var(--ifs-graphite);
