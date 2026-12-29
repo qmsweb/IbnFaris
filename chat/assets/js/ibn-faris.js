@@ -2102,9 +2102,10 @@
             return;
           }
 
+          // عبارة الانتظار تظهر في الزر وحده؛ سطر الحالة يبقى للأخطاء فقط.
           setAuthBusy(true);
           setAuthLoading(false);
-          setAuthStatus("جارٍ فتح صفحة جوجل…", "");
+          setAuthStatus("", "");
           AUTH.signInWithGoogle().catch(function () {
             setAuthBusy(false);
             setAuthStatus("تعذّر بدء تسجيل الدخول. حاول مرة أخرى.", "error");

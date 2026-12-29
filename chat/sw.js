@@ -1,4 +1,4 @@
-const STATIC_CACHE = 'ibnfaris-chat-static-v13';
+const STATIC_CACHE = 'ibnfaris-chat-static-v14';
 
 const STATIC_ASSETS = [
   'fonts/fonts.css',
