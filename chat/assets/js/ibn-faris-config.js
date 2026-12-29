@@ -15,5 +15,5 @@ window.IBNAFARIS_CONFIG = {
   // لوحة التحكم: التحقق من الصلاحية يجري على الخادم في دالة
   // ibn-faris-admin، ولا يُعتمد على أي بريد مكتوب في المتصفح.
   adminFunctionName: "ibn-faris-admin",
-  maxHistory: 12,
+  maxHistory: 40,
 };
