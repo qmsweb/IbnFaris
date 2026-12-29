@@ -137,12 +137,17 @@
     function applyPower(power, persist) {
       state.power = power === "medium" ? "medium" : "fast";
 
+      var current = root.querySelector("#if-power-current");
+      if (current) {
+        current.textContent = state.power === "medium" ? "متوسط" : "سريع";
+      }
+
       Array.prototype.forEach.call(
         root.querySelectorAll("[data-if-power]"),
         function (button) {
           var active = button.getAttribute("data-if-power") === state.power;
           button.classList.toggle("is-active", active);
-          button.setAttribute("aria-pressed", active ? "true" : "false");
+          button.setAttribute("aria-selected", active ? "true" : "false");
         }
       );
 
@@ -153,6 +158,15 @@
           // التخزين المحلي اختياري.
         }
       }
+    }
+
+    var powerButton = root.querySelector("#if-power-button");
+    var powerMenu = root.querySelector("#if-power-menu");
+
+    function setPowerMenuOpen(open) {
+      if (!powerButton || !powerMenu) return;
+      powerMenu.hidden = !open;
+      powerButton.setAttribute("aria-expanded", open ? "true" : "false");
     }
 
     // ----------------------------------------------------------
@@ -703,14 +717,41 @@
       }
     );
 
-    Array.prototype.forEach.call(
-      root.querySelectorAll("[data-if-power]"),
-      function (button) {
-        button.addEventListener("click", function () {
-          applyPower(button.getAttribute("data-if-power") || "fast", true);
-        });
-      }
-    );
+    if (powerButton && powerMenu) {
+      powerButton.addEventListener("click", function (event) {
+        event.stopPropagation();
+        setPowerMenuOpen(powerMenu.hidden);
+      });
+
+      Array.prototype.forEach.call(
+        root.querySelectorAll("[data-if-power]"),
+        function (button) {
+          button.addEventListener("click", function (event) {
+            event.stopPropagation();
+            applyPower(button.getAttribute("data-if-power") || "fast", true);
+            setPowerMenuOpen(false);
+          });
+        }
+      );
+
+      document.addEventListener("click", function (event) {
+        if (powerMenu.hidden) return;
+        if (!powerMenu.contains(event.target) && event.target !== powerButton) {
+          setPowerMenuOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !powerMenu.hidden) {
+          setPowerMenuOpen(false);
+          try {
+            powerButton.focus();
+          } catch (error) {
+            // تجاهل.
+          }
+        }
+      });
+    }
 
     applyPower(readPower(), false);
 

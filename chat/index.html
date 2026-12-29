@@ -21,7 +21,7 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/thmanyahsans-Bold.woff2" crossorigin />
   <link rel="stylesheet" href="fonts/fonts.css?v=2" />
   <link rel="stylesheet" href="assets/css/design-system.css?v=2" />
-  <link rel="stylesheet" href="assets/css/ibn-faris.css?v=8" />
+  <link rel="stylesheet" href="assets/css/ibn-faris.css?v=9" />
   <link rel="stylesheet" href="assets/css/ibn-faris-settings.css?v=2" />
   <link rel="stylesheet" href="assets/css/ibn-faris-menu.css?v=2" />
   <link rel="icon" href="images/ibnfaris-icon.png" type="image/png" />
@@ -199,14 +199,17 @@
     </div>
 
     <div class="if-composer-width">
-      <div class="if-power" role="group" aria-labelledby="if-power-label">
-        <span class="if-power-label" id="if-power-label">قوة النموذج</span>
-        <div class="if-power-options">
-          <button class="if-power-option is-active" type="button" data-if-power="fast" aria-pressed="true" title="رد أسرع — عملة واحدة">
+      <div class="if-power" id="if-power">
+        <button class="if-power-button" id="if-power-button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="if-power-menu">
+          <span id="if-power-current">سريع</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </button>
+        <div class="if-power-menu" id="if-power-menu" role="listbox" aria-labelledby="if-power-button" hidden>
+          <button class="if-power-option is-active" type="button" role="option" data-if-power="fast" aria-selected="true" title="رد أسرع — عملة واحدة">
             <span>سريع</span>
             <span class="if-power-cost" aria-hidden="true">1</span>
           </button>
-          <button class="if-power-option" type="button" data-if-power="medium" aria-pressed="false" title="تفكير أعمق ورد أطول — 3 عملات">
+          <button class="if-power-option" type="button" role="option" data-if-power="medium" aria-selected="false" title="تفكير أعمق ورد أطول — 3 عملات">
             <span>متوسط</span>
             <span class="if-power-cost" aria-hidden="true">3</span>
           </button>
@@ -361,7 +364,7 @@
     data-base="./"
     defer
   ></script>
-  <script src="assets/js/ibn-faris.js?v=7" defer></script>
+  <script src="assets/js/ibn-faris.js?v=8" defer></script>
   <script src="assets/js/ibn-faris-menu.js?v=5" defer></script>
 </body>
 </html>
