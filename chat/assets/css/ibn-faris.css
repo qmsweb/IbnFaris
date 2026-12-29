@@ -658,7 +658,7 @@ html[data-theme="dark"] .if-overlay {
   border: 1px solid var(--if-warm-mist);
   border-radius: var(--if-radius-lg);
   background: var(--if-soft-paper);
-  box-shadow: 0 24px 56px -34px rgba(39, 37, 30, 0.4);
+  box-shadow: none;
   text-align: start;
 }
 
