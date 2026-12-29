@@ -126,7 +126,8 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--serif);
+  font-family: var(--sans);
+  font-weight: 700;
   font-size: 20px;
   line-height: 1;
   flex: none;
@@ -237,11 +238,11 @@ img {
 }
 
 .hero-title {
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: clamp(3rem, 8.5vw, 6.4rem);
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0;
 }
 
 .hero-sub {
