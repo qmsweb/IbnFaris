@@ -116,7 +116,44 @@
       saveTimer: null,
       stick: true,
       turn: 0,
+      power: "fast",
     };
+
+    // ----------------------------------------------------------
+    // قوة النموذج: سريع (عملة) / متوسط (3 عملات)
+    // ----------------------------------------------------------
+    var POWER_STORAGE_KEY = "ibnfaris-power";
+
+    function readPower() {
+      try {
+        return localStorage.getItem(POWER_STORAGE_KEY) === "medium"
+          ? "medium"
+          : "fast";
+      } catch (error) {
+        return "fast";
+      }
+    }
+
+    function applyPower(power, persist) {
+      state.power = power === "medium" ? "medium" : "fast";
+
+      Array.prototype.forEach.call(
+        root.querySelectorAll("[data-if-power]"),
+        function (button) {
+          var active = button.getAttribute("data-if-power") === state.power;
+          button.classList.toggle("is-active", active);
+          button.setAttribute("aria-pressed", active ? "true" : "false");
+        }
+      );
+
+      if (persist !== false) {
+        try {
+          localStorage.setItem(POWER_STORAGE_KEY, state.power);
+        } catch (error) {
+          // التخزين المحلي اختياري.
+        }
+      }
+    }
 
     // ----------------------------------------------------------
     // التنبيهات
@@ -665,6 +702,17 @@
         });
       }
     );
+
+    Array.prototype.forEach.call(
+      root.querySelectorAll("[data-if-power]"),
+      function (button) {
+        button.addEventListener("click", function () {
+          applyPower(button.getAttribute("data-if-power") || "fast", true);
+        });
+      }
+    );
+
+    applyPower(readPower(), false);
 
     if (els.stop) {
       els.stop.addEventListener("click", function () {
@@ -1792,9 +1840,13 @@
         } catch (error) {
           // تجاهل.
         }
-      }, 120000);
+      }, state.power === "medium" ? 180000 : 120000);
 
-      var payload = { messages: history, capabilities: { tools: true } };
+      var payload = {
+        messages: history,
+        capabilities: { tools: true },
+        power: state.power,
+      };
       if (window.IbnFarisPageContext && window.IbnFarisPageContext.get) {
         try {
           var pageContext = window.IbnFarisPageContext.get();

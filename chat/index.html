@@ -21,7 +21,7 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/thmanyahsans-Bold.woff2" crossorigin />
   <link rel="stylesheet" href="fonts/fonts.css?v=2" />
   <link rel="stylesheet" href="assets/css/design-system.css?v=2" />
-  <link rel="stylesheet" href="assets/css/ibn-faris.css?v=7" />
+  <link rel="stylesheet" href="assets/css/ibn-faris.css?v=8" />
   <link rel="stylesheet" href="assets/css/ibn-faris-settings.css?v=2" />
   <link rel="stylesheet" href="assets/css/ibn-faris-menu.css?v=2" />
   <link rel="icon" href="images/ibnfaris-icon.png" type="image/png" />
@@ -199,6 +199,20 @@
     </div>
 
     <div class="if-composer-width">
+      <div class="if-power" role="group" aria-labelledby="if-power-label">
+        <span class="if-power-label" id="if-power-label">قوة النموذج</span>
+        <div class="if-power-options">
+          <button class="if-power-option is-active" type="button" data-if-power="fast" aria-pressed="true" title="رد أسرع — عملة واحدة">
+            <span>سريع</span>
+            <span class="if-power-cost" aria-hidden="true">1</span>
+          </button>
+          <button class="if-power-option" type="button" data-if-power="medium" aria-pressed="false" title="تفكير أعمق ورد أطول — 3 عملات">
+            <span>متوسط</span>
+            <span class="if-power-cost" aria-hidden="true">3</span>
+          </button>
+        </div>
+      </div>
+
       <div class="if-alert" id="if-alert" role="alert" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9"></circle>
@@ -347,7 +361,7 @@
     data-base="./"
     defer
   ></script>
-  <script src="assets/js/ibn-faris.js?v=6" defer></script>
+  <script src="assets/js/ibn-faris.js?v=7" defer></script>
   <script src="assets/js/ibn-faris-menu.js?v=5" defer></script>
 </body>
 </html>
